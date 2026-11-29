@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARYAN DIXIT | Civic Governance, Political Economy & Neural Computation</title>
+  <meta name="description" content="Official portfolio of Aryan Dixit — San Diego Commissioner on Police Practices, Executive Director & Co-Founder of the Students' Civil Liberties Union, and UC San Diego Honors scholar in Neural Computation & International Economics." />
+  <meta name="theme-color" content="#090B10" />
+
+  <!-- Google Fonts: Monumental Editorial Serif, Crisp Geometric Sans & Technical Monospace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090B10',
+            charcoal: '#111520',
+            charcoalLight: '#171C2B',
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#F0D68A',
+              dim: 'rgba(212, 175, 55, 0.18)',
+            },
+            alabaster: '#F5F3EE',
+            slateMuted: '#9CA3AF',
+            cobalt: {
+              DEFAULT: '#3B82F6',
+              glow: 'rgba(59, 130, 246, 0.22)',
+            },
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & MONUMENTAL BASE STYLES
+       ========================================================================== */
+    :root {
+      --bg-obsidian: #090B10;
+      --bg-charcoal: #111520;
+      --gold-primary: #D4AF37;
+      --gold-highlight: #F0D68A;
+      --text-alabaster: #F5F3EE;
+      --text-slate: #9CA3AF;
+      --accent-cobalt: #3B82F6;
+      --ease-monumental: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-alabaster);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: rgba(212, 175, 55, 0.32);
+      color: #F5F3EE;
+    }
+
+    /* Subtle Architectural Grain & Radial Vignette Overlay */
+    .architectural-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.028;
+      background-image: radial-gradient(#F5F3EE 0.65px, transparent 0.65px);
+      background-size: 24px 24px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090B10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232A3D;
+      border-radius: 9999px;
+      border: 2px solid #090B10;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    /* ==========================================================================
+       MASKED CLIP-PATH CURTAIN REVEALS & EXPANDING GOLD HAIRLINES
+       ========================================================================== */
+    .curtain-wrap {
+      overflow: hidden;
+      display: block;
+    }
+
+    .curtain-reveal {
+      opacity: 0;
+      clip-path: inset(0 0 100% 0);
+      transform: translateY(36px);
+      animation: curtainRise 1.15s var(--ease-monumental) forwards;
+      animation-delay: var(--delay, 0.1s);
+    }
+
+    @keyframes curtainRise {
+      0% {
+        opacity: 0;
+        clip-path: inset(0 0 100% 0);
+        transform: translateY(36px);
+      }
+      100% {
+        opacity: 1;
+        clip-path: inset(0 0 0% 0);
+        transform: translateY(0);
+      }
+    }
+
+    .hairline-expand {
+      transform: scaleX(0);
+      transform-origin: left center;
+      animation: expandLine 1.3s var(--ease-monumental) forwards;
+      animation-delay: var(--delay, 0.35s);
+    }
+
+    @keyframes expandLine {
+      0% {
+        transform: scaleX(0);
+        opacity: 0.2;
+      }
+      100% {
+        transform: scaleX(1);
+        opacity: 1;
+      }
+    }
+
+    /* Scroll-triggered section entrance */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s var(--ease-monumental), transform 0.85s var(--ease-monumental);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       INTERACTIVE 3D TILT & RADIAL SPOTLIGHT GLASS CARDS
+       ========================================================================== */
+    .spotlight-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(17, 21, 32, 0.88) 0%, rgba(11, 14, 22, 0.94) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      border-radius: 1rem;
+      transition: transform 0.35s var(--ease-monumental), border-color 0.35s ease, box-shadow 0.35s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+      overflow: hidden;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(240, 214, 138, 0.55),
+        rgba(59, 130, 246, 0.22) 40%,
+        transparent 75%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .spotlight-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(212, 175, 55, 0.085),
+        rgba(59, 130, 246, 0.03) 45%,
+        transparent 75%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .spotlight-card:hover::before,
+    .spotlight-card:hover::after {
+      opacity: 1;
+    }
+
+    .spotlight-card:hover {
+      border-color: rgba(212, 175, 55, 0.36);
+      box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.78), 0 0 28px -12px rgba(212, 175, 55, 0.16);
+    }
+
+    /* ==========================================================================
+       EXPANDABLE BRIEFING DRAWERS (SMOOTH CSS GRID HEIGHT TRANSITION)
+       ========================================================================== */
+    .briefing-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.45s var(--ease-monumental), opacity 0.35s ease;
+      opacity: 0.45;
+    }
+
+    .briefing-drawer.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .briefing-inner {
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       ROLE TICKER ANIMATION
+       ========================================================================== */
+    .ticker-text {
+      transition: opacity 0.45s var(--ease-monumental), transform 0.45s var(--ease-monumental);
+    }
+
+    .ticker-exit {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+
+    .ticker-enter {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    /* ==========================================================================
+       GOLD SHIMMER TEXT & MONUMENTAL DIVIDERS
+       ========================================================================== */
+    .gold-gradient-text {
+      background: linear-gradient(125deg, #F5F3EE 12%, #F0D68A 48%, #D4AF37 78%, #F5F3EE 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.32) 25%, rgba(59, 130, 246, 0.25) 75%, transparent 100%);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .curtain-reveal,
+      .hairline-expand,
+      .reveal-on-scroll,
+      .spotlight-card,
+      .briefing-drawer {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        clip-path: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-alabaster selection:bg-gold/30">
+  <!-- Subtle Architectural Texture Layer -->
+  <div class="architectural-grain" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       FIXED GLASSMORPHIC HEADER & TOP GOLD SCROLL-PROGRESS HAIRLINE
+       ======================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 border-b border-gold/15 bg-obsidian/80 backdrop-blur-xl">
+    <!-- Top Gold Scroll Progress Bar -->
+    <div class="h-[2px] w-full bg-white/5 overflow-hidden">
+      <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-gold via-gold-light to-cobalt transition-[width] duration-75 ease-out"></div>
+    </div>
+
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Monogram & Brand Signature -->
+      <a href="#top" class="group flex items-center gap-3 focus:outline-none">
+        <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-gold/40 bg-charcoal font-serif text-lg font-bold tracking-wider text-gold-light shadow-[0_0_20px_rgba(212,175,55,0.18)] transition-all duration-300 group-hover:border-gold group-hover:bg-gold/10">
+          AD
+        </span>
+        <div class="flex flex-col">
+          <span class="font-serif text-base font-bold tracking-[0.16em] text-alabaster sm:text-lg">ARYAN DIXIT</span>
+          <span class="hidden font-mono text-[10px] tracking-[0.2em] text-slateMuted sm:block">SAN DIEGO • CIVIC &amp; NEURAL</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-7 md:flex">
+        <a href="#profile" class="text-xs font-medium uppercase tracking-[0.16em] text-slateMuted transition-colors hover:text-gold-light">Profile</a>
+        <a href="#experience" class="text-xs font-medium uppercase tracking-[0.16em] text-slateMuted transition-colors hover:text-gold-light">Dossier (10)</a>
+        <a href="#publications" class="text-xs font-medium uppercase tracking-[0.16em] text-slateMuted transition-colors hover:text-gold-light">Research &amp; Books</a>
+        <a href="#coalitions" class="text-xs font-medium uppercase tracking-[0.16em] text-slateMuted transition-colors hover:text-gold-light">Coalitions</a>
+        <a href="#arsenal" class="text-xs font-medium uppercase tracking-[0.16em] text-slateMuted transition-colors hover:text-gold-light">Arsenal</a>
+        <a href="#connect" class="text-xs font-medium uppercase tracking-[0.16em] text-slateMuted transition-colors hover:text-gold-light">Connect</a>
+      </nav>
+
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-2.5">
+        <a
+          href="https://github.com/sudoYan"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-lg border border-gold/35 bg-charcoal/90 px-3.5 py-2 font-mono text-xs font-medium text-gold-light transition-all hover:border-gold hover:bg-gold/15 hover:shadow-[0_0_20px_rgba(212,175,55,0.2)]"
+        >
+          <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span>@sudoYan</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle Navigation Menu"
+          aria-expanded="false"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-charcoal text-alabaster transition hover:border-gold/40 md:hidden"
+        >
+          <svg id="menu-icon-open" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-gold/15 bg-obsidian/95 px-4 py-4 backdrop-blur-xl md:hidden">
+      <div class="flex flex-col space-y-3">
+        <a href="#profile" class="mobile-nav-link rounded-lg px-3 py-2 text-xs font-medium uppercase tracking-[0.16em] text-slateMuted hover:bg-charcoal hover:text-gold-light">01. Executive Profile</a>
+        <a href="#experience" class="mobile-nav-link rounded-lg px-3 py-2 text-xs font-medium uppercase tracking-[0.16em] text-slateMuted hover:bg-charcoal hover:text-gold-light">02. Career &amp; Civic Dossier (10)</a>
+        <a href="#publications" class="mobile-nav-link rounded-lg px-3 py-2 text-xs font-medium uppercase tracking-[0.16em] text-slateMuted hover:bg-charcoal hover:text-gold-light">03. Books &amp; Research (6)</a>
+        <a href="#coalitions" class="mobile-nav-link rounded-lg px-3 py-2 text-xs font-medium uppercase tracking-[0.16em] text-slateMuted hover:bg-charcoal hover:text-gold-light">04. Civic Coalitions (5)</a>
+        <a href="#arsenal" class="mobile-nav-link rounded-lg px-3 py-2 text-xs font-medium uppercase tracking-[0.16em] text-slateMuted hover:bg-charcoal hover:text-gold-light">05. Education &amp; Arsenal</a>
+        <a href="#connect" class="mobile-nav-link rounded-lg px-3 py-2 text-xs font-medium uppercase tracking-[0.16em] text-slateMuted hover:bg-charcoal hover:text-gold-light">06. Connect &amp; Domain</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       HERO: FULL-BLEED NEURAL-CIVIC CONSTELLATION & MONUMENTAL CURTAIN REVEAL
+       ======================================================================== -->
+  <section id="top" class="relative flex min-h-screen items-center overflow-hidden pt-24 pb-16">
+    <!-- Interactive Neural-Civic Constellation Canvas -->
+    <canvas id="constellation-canvas" class="pointer-events-auto absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
+
+    <!-- Atmospheric Radial Lighting Gradients -->
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_22%_28%,rgba(212,175,55,0.11),transparent_55%),radial-gradient(ellipse_at_80%_70%,rgba(59,130,246,0.12),transparent_55%)]"></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-obsidian via-obsidian/80 to-transparent"></div>
+
+    <!-- Hero Foreground Content -->
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl">
+        <!-- Geographic & Coordinate Eyebrow -->
+        <div class="curtain-wrap mb-6">
+          <div class="curtain-reveal inline-flex flex-wrap items-center gap-3 rounded-full border border-gold/30 bg-charcoal/80 px-4 py-1.5 backdrop-blur-md" style="--delay: 0.08s">
+            <span class="relative flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-75"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-gold-light"></span>
+            </span>
+            <span class="font-mono text-[11px] font-medium tracking-[0.22em] text-gold-light sm:text-xs">
+              SAN DIEGO, CA &bull; 32.7157&deg; N, 117.1611&deg; W
+            </span>
+          </div>
+        </div>
+
+        <!-- Expanding Gold Hairline Rule -->
+        <div class="hairline-expand mb-6 h-[1px] w-48 bg-gradient-to-r from-gold via-gold-light to-transparent sm:w-72" style="--delay: 0.2s"></div>
+
+        <!-- Monumental Display Headline -->
+        <div class="curtain-wrap mb-4">
+          <h1 class="curtain-reveal font-serif text-5xl font-bold leading-[0.96] tracking-[0.04em] text-alabaster sm:text-7xl md:text-8xl lg:text-[6.5rem]" style="--delay: 0.24s">
+            ARYAN <span class="gold-gradient-text">DIXIT</span>
+          </h1>
+        </div>
+
+        <!-- Animated Role Ticker -->
+        <div class="curtain-wrap mb-6">
+          <div class="curtain-reveal flex min-h-[2.25rem] items-center gap-3 font-mono text-xs tracking-[0.12em] text-cobalt sm:text-sm" style="--delay: 0.38s">
+            <span class="inline-block h-4 w-[2px] bg-gold"></span>
+            <span id="role-ticker" class="ticker-text text-gold-light">Commissioner on Police Practices &bull; City of San Diego</span>
+          </div>
+        </div>
+
+        <!-- Authoritative Tagline -->
+        <div class="curtain-wrap mb-10">
+          <p class="curtain-reveal max-w-2xl font-sans text-lg font-normal leading-relaxed text-alabaster/90 sm:text-xl md:text-2xl" style="--delay: 0.48s">
+            Bridging <span class="font-serif italic text-gold-light">Municipal Oversight</span>, <span class="font-serif italic text-gold-light">Grassroots Democratic Renewal</span>, and <span class="font-serif italic text-gold-light">Neural Computation</span>.
+          </p>
+        </div>
+
+        <!-- Primary Monumental CTA Cluster -->
+        <div class="curtain-wrap">
+          <div class="curtain-reveal flex flex-wrap items-center gap-3.5 sm:gap-4" style="--delay: 0.6s">
+            <a
+              href="#experience"
+              class="group inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-gold to-gold-light px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-obsidian shadow-[0_12px_32px_-8px_rgba(212,175,55,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-6px_rgba(212,175,55,0.65)]"
+            >
+              <span>Explore Career Dossier</span>
+              <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+
+            <a
+              href="#publications"
+              class="inline-flex items-center gap-2 rounded-xl border border-gold/40 bg-charcoal/85 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-alabaster backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-gold hover:bg-charcoalLight"
+            >
+              <span>Publications &amp; Research</span>
+            </a>
+
+            <a
+              href="https://github.com/sudoYan"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl border border-cobalt/40 bg-cobalt/10 px-5 py-3.5 font-mono text-xs font-medium tracking-wider text-alabaster backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-cobalt hover:bg-cobalt/20"
+            >
+              <span>GitHub</span>
+              <span class="text-cobalt">&#8599;</span>
+            </a>
+
+            <a
+              href="#connect"
+              class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-slateMuted backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/40 hover:text-gold-light"
+            >
+              <span>Contact / Connect</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Interactive Constellation Hint -->
+      <div class="mt-16 flex items-center justify-between border-t border-white/10 pt-5 text-xs text-slateMuted">
+        <span class="font-mono text-[11px] tracking-[0.16em] uppercase">
+          [00] Interactive Neural-Civic Field &mdash; Move Cursor to Perturb Nodes
+        </span>
+        <a href="#profile" class="hidden items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-gold-light transition hover:text-alabaster sm:inline-flex">
+          <span>SCROLL TO TELEMETRY</span>
+          <span>&darr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 1: IMPACT TELEMETRY & EXECUTIVE PROFILE
+       ======================================================================== -->
+  <section id="profile" class="relative py-20 sm:py-28">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <!-- Animated Impact Telemetry Counter Strip -->
+      <div id="telemetry-strip" class="reveal-on-scroll mb-20 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        <!-- Metric 1 -->
+        <div class="spotlight-card p-6 text-center sm:text-left">
+          <div class="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">Capital &amp; Grants</div>
+          <div class="mt-2 font-serif text-3xl font-bold text-alabaster sm:text-4xl lg:text-[2.65rem]">
+            <span class="telemetry-counter" data-target="120000" data-prefix="$" data-suffix="+">$0+</span>
+          </div>
+          <p class="mt-1.5 text-xs leading-relaxed text-slateMuted">Funds Mobilized &amp; Administered</p>
+        </div>
+
+        <!-- Metric 2 -->
+        <div class="spotlight-card p-6 text-center sm:text-left">
+          <div class="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">Field Outreach</div>
+          <div class="mt-2 font-serif text-3xl font-bold text-alabaster sm:text-4xl lg:text-[2.65rem]">
+            <span class="telemetry-counter" data-target="800" data-prefix="" data-suffix="+">0+</span>
+          </div>
+          <p class="mt-1.5 text-xs leading-relaxed text-slateMuted">Businesses Canvassed</p>
+        </div>
+
+        <!-- Metric 3 -->
+        <div class="spotlight-card p-6 text-center sm:text-left">
+          <div class="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">Coalition Scale</div>
+          <div class="mt-2 font-serif text-3xl font-bold text-alabaster sm:text-4xl lg:text-[2.65rem]">
+            <span class="telemetry-counter" data-target="6" data-prefix="" data-suffix="">0</span>
+          </div>
+          <p class="mt-1.5 text-xs leading-relaxed text-slateMuted">University Campuses Organized</p>
+        </div>
+
+        <!-- Metric 4 -->
+        <div class="spotlight-card p-6 text-center sm:text-left">
+          <div class="font-mono text-[11px] uppercase tracking-[0.18em] text-cobalt">Academic Distinction</div>
+          <div class="mt-2 font-serif text-3xl font-bold text-alabaster sm:text-4xl lg:text-[2.65rem]">
+            <span class="telemetry-counter" data-target="3.94" data-decimals="2" data-prefix="" data-suffix="">0.00</span>
+          </div>
+          <p class="mt-1.5 text-xs leading-relaxed text-slateMuted">UCSD Honors GPA</p>
+        </div>
+
+        <!-- Metric 5 -->
+        <div class="spotlight-card col-span-2 p-6 text-center sm:col-span-1 sm:text-left">
+          <div class="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">Civic Convenings</div>
+          <div class="mt-2 font-serif text-3xl font-bold text-alabaster sm:text-4xl lg:text-[2.65rem]">
+            <span class="telemetry-counter" data-target="500" data-prefix="" data-suffix="+">0+</span>
+          </div>
+          <p class="mt-1.5 text-xs leading-relaxed text-slateMuted">Event Attendees Mobilized</p>
+        </div>
+      </div>
+
+      <!-- Executive Profile Grid -->
+      <div class="reveal-on-scroll grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+        <!-- Left Monumental Heading Column -->
+        <div class="lg:col-span-5">
+          <div class="font-mono text-xs uppercase tracking-[0.22em] text-gold">01 // EXECUTIVE SYNTHESIS</div>
+          <h2 class="mt-3 font-serif text-4xl font-bold leading-tight text-alabaster sm:text-5xl">
+            Institutional Rigor &amp; <span class="italic text-gold-light">Civic Architecture</span>
+          </h2>
+          <div class="mt-5 h-[1px] w-28 bg-gradient-to-r from-gold to-transparent"></div>
+          <p class="mt-5 font-mono text-xs leading-relaxed text-slateMuted">
+            B.A. International Studies&ndash;Economics (East Asia) &amp; B.S. Cognitive Science (Neural Computation &amp; Machine Learning) &bull; University of California, San Diego
+          </p>
+        </div>
+
+        <!-- Right Narrative Card -->
+        <div class="spotlight-card p-7 sm:p-10 lg:col-span-7">
+          <p class="text-base leading-relaxed text-alabaster/95 sm:text-lg">
+            Aryan Dixit operates at the intersection of municipal accountability, large-scale grassroots coalition building, and quantitative machine learning. Pursuing a dual degree at <strong class="font-semibold text-gold-light">UC San Diego</strong> in <strong class="font-semibold text-alabaster">International Studies&ndash;Economics</strong> (East Asia regional focus) and <strong class="font-semibold text-alabaster">Cognitive Science</strong> (specializing in Neural Computation and Machine Learning) with a <strong class="font-mono text-gold-light">3.94 Honors GPA</strong>, he translates empirical data engineering into durable public policy.
+          </p>
+          <p class="mt-5 text-base leading-relaxed text-slateMuted sm:text-lg">
+            Appointed by the San Diego City Council and Mayor as a <strong class="font-semibold text-alabaster">Commissioner on Police Practices</strong>, Aryan adjudicates misconduct and excessive-force investigations while negotiating structural reforms to eliminate racially biased pretext stops. Simultaneously, as <strong class="font-semibold text-alabaster">Executive Director &amp; Co-Founder of the Students' Civil Liberties Union</strong>, he leads San Diego's largest youth advocacy organization&mdash;mobilizing students across six campuses, canvassing over 800 local businesses, shutting down municipal ALPR surveillance contracts, and establishing sanctuary and disability justice infrastructure.
+          </p>
+
+          <!-- Key Pillar Badges -->
+          <div class="mt-7 flex flex-wrap gap-2.5 border-t border-white/10 pt-6">
+            <span class="rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1 font-mono text-[11px] text-gold-light">Municipal Police Oversight</span>
+            <span class="rounded-full border border-cobalt/35 bg-cobalt/10 px-3.5 py-1 font-mono text-[11px] text-blue-300">Neural Computation &amp; ML</span>
+            <span class="rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1 font-mono text-[11px] text-gold-light">Sanctuary &amp; Anti-Surveillance Policy</span>
+            <span class="rounded-full border border-white/15 bg-white/5 px-3.5 py-1 font-mono text-[11px] text-alabaster">Political Economy &amp; Labor</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider mx-auto max-w-7xl"></div>
+
+  <!-- ========================================================================
+       SECTION 2: CAREER & CIVIC LEADERSHIP DOSSIER (ALL 10 ROLES, FILTERABLE)
+       ======================================================================== -->
+  <section id="experience" class="relative py-20 sm:py-28">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="reveal-on-scroll flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-[0.22em] text-gold">02 // CAREER &amp; CIVIC LEADERSHIP DOSSIER</div>
+          <h2 class="mt-3 font-serif text-4xl font-bold text-alabaster sm:text-5xl">
+            Public Office, Organizing &amp; <span class="italic text-gold-light">Policy Execution</span>
+          </h2>
+        </div>
+
+        <!-- Expand / Collapse All Briefings Control -->
+        <div class="flex items-center gap-3">
+          <button
+            id="toggle-all-briefings"
+            type="button"
+            class="inline-flex items-center gap-2 rounded-lg border border-gold/35 bg-charcoal px-4 py-2.5 font-mono text-xs text-gold-light transition hover:border-gold hover:bg-gold/10"
+          >
+            <span id="toggle-all-label">Expand All Briefings</span>
+            <span aria-hidden="true">&#8693;</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="reveal-on-scroll mt-8 flex flex-wrap gap-2.5" role="tablist" aria-label="Filter Career Experience">
+        <button
+          type="button"
+          data-filter="all"
+          class="filter-tab active rounded-xl border border-gold bg-gold/15 px-4 py-2.5 font-mono text-xs font-medium text-gold-light shadow-[0_0_20px_rgba(212,175,55,0.16)] transition"
+        >
+          All Experience (10)
+        </button>
+        <button
+          type="button"
+          data-filter="governance"
+          class="filter-tab rounded-xl border border-white/15 bg-charcoal/80 px-4 py-2.5 font-mono text-xs font-medium text-slateMuted transition hover:border-gold/40 hover:text-alabaster"
+        >
+          Civic &amp; Municipal Governance (2)
+        </button>
+        <button
+          type="button"
+          data-filter="organizing"
+          class="filter-tab rounded-xl border border-white/15 bg-charcoal/80 px-4 py-2.5 font-mono text-xs font-medium text-slateMuted transition hover:border-gold/40 hover:text-alabaster"
+        >
+          Movement &amp; Labor Organizing (4)
+        </button>
+        <button
+          type="button"
+          data-filter="research"
+          class="filter-tab rounded-xl border border-white/15 bg-charcoal/80 px-4 py-2.5 font-mono text-xs font-medium text-slateMuted transition hover:border-gold/40 hover:text-alabaster"
+        >
+          Research, AI Policy &amp; Finance (4)
+        </button>
+      </div>
+
+      <!-- Dossier Cards Grid (Populated cleanly & deterministically via JS) -->
+      <div id="experience-grid" class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2"></div>
+    </div>
+  </section>
+
+  <div class="section-divider mx-auto max-w-7xl"></div>
+
+  <!-- ========================================================================
+       SECTION 3: BOOKS, ACADEMIC PAPERS & TECHNICAL PROJECTS (ALL 6 ITEMS)
+       ======================================================================== -->
+  <section id="publications" class="relative py-20 sm:py-28">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="reveal-on-scroll max-w-3xl">
+        <div class="font-mono text-xs uppercase tracking-[0.22em] text-gold">03 // PUBLICATIONS, SCHOLARSHIP &amp; CODE</div>
+        <h2 class="mt-3 font-serif text-4xl font-bold text-alabaster sm:text-5xl">
+          Books, Academic Papers &amp; <span class="italic text-gold-light">Technical Systems</span>
+        </h2>
+        <p class="mt-4 text-base text-slateMuted">
+          Peer-informed empirical benchmarks, archival historical monographs, political philosophy, and full-stack civic data engineering.
+        </p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Item 1: GitHub Technical Portfolio -->
+        <article class="spotlight-card reveal-on-scroll flex flex-col justify-between p-7">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md border border-cobalt/40 bg-cobalt/15 px-2.5 py-1 font-mono text-[11px] font-medium text-blue-300">
+                OPEN-SOURCE PORTFOLIO
+              </span>
+              <span class="font-mono text-xs text-gold-light">@sudoYan</span>
+            </div>
+            <h3 class="mt-4 font-serif text-2xl font-bold text-alabaster">
+              GitHub Technical Portfolio
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-slateMuted">
+              Full-stack data analysis using real San Diego datasets to build policy impact maps, SCLU campaign visualization dashboards, and comparative evaluation suites for Supervised Machine Learning and Reinforcement Learning algorithms in <span class="font-mono text-xs text-alabaster">Python, R, Java, Stata, and C#</span>.
+            </p>
+          </div>
+          <div class="mt-6 border-t border-white/10 pt-4">
+            <a
+              href="https://github.com/sudoYan"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 font-mono text-xs font-medium text-gold-light transition hover:text-alabaster"
+            >
+              <span>github.com/sudoYan</span>
+              <span>&#8599;</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Item 2: The Dragon Needs Wings -->
+        <article class="spotlight-card reveal-on-scroll flex flex-col justify-between p-7">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md border border-gold/40 bg-gold/15 px-2.5 py-1 font-mono text-[11px] font-medium text-gold-light">
+                PUBLISHED BOOK
+              </span>
+              <span class="font-mono text-xs text-slateMuted">Author &bull; 2022</span>
+            </div>
+            <h3 class="mt-4 font-serif text-2xl font-bold italic text-alabaster">
+              The Dragon Needs Wings
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-slateMuted">
+              Non-fiction political philosophy book reinventing Idealism into a modern, accessible framework advocating continuous movement-based policy evolution and decentralized legislation with overlapping jurisdictions.
+            </p>
+          </div>
+          <div class="mt-6 border-t border-white/10 pt-4 font-mono text-[11px] text-slateMuted">
+            Political Philosophy &bull; Decentralized Governance
+          </div>
+        </article>
+
+        <!-- Item 3: Technological Alignment as a Policy Tool in South Asia -->
+        <article class="spotlight-card reveal-on-scroll flex flex-col justify-between p-7">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md border border-gold/40 bg-gold/15 px-2.5 py-1 font-mono text-[11px] font-medium text-gold-light">
+                CAPSTONE THESIS
+              </span>
+              <span class="font-mono text-xs text-slateMuted">Author &bull; 2026</span>
+            </div>
+            <h3 class="mt-4 font-serif text-2xl font-bold italic text-alabaster">
+              Technological Alignment as a Policy Tool in South Asia
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-slateMuted">
+              UCSD International Studies 190 Capstone examining technological alignment and extra-regional influences on South Asian technological innovation, trade, and regulatory governance.
+            </p>
+          </div>
+          <div class="mt-6 border-t border-white/10 pt-4 font-mono text-[11px] text-slateMuted">
+            UCSD INTL 190 &bull; Political Economy &amp; Tech Governance
+          </div>
+        </article>
+
+        <!-- Item 4: Uncomfortable and Invisible -->
+        <article class="spotlight-card reveal-on-scroll flex flex-col justify-between p-7">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md border border-gold/40 bg-gold/15 px-2.5 py-1 font-mono text-[11px] font-medium text-gold-light">
+                ARCHIVAL MONOGRAPH
+              </span>
+              <span class="font-mono text-xs text-slateMuted">Co-Author &bull; 2026</span>
+            </div>
+            <h3 class="mt-4 font-serif text-2xl font-bold italic text-alabaster">
+              Uncomfortable and Invisible: The Fight for Accessibility at UC San Diego
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-slateMuted">
+              Archival historical study (drawing from Geisel Library special collections, campus newspapers, and administrative records) chronicling the decade-long student organizing struggle for a disability resource center at UCSD.
+            </p>
+          </div>
+          <div class="mt-6 border-t border-white/10 pt-4 font-mono text-[11px] text-slateMuted">
+            Geisel Special Collections &bull; Disability Justice History
+          </div>
+        </article>
+
+        <!-- Item 5: Comparative Evaluation of Supervised Learning Classifiers -->
+        <article class="spotlight-card reveal-on-scroll flex flex-col justify-between p-7">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md border border-cobalt/40 bg-cobalt/15 px-2.5 py-1 font-mono text-[11px] font-medium text-blue-300">
+                ML BENCHMARK PAPER
+              </span>
+              <span class="font-mono text-xs text-slateMuted">Author &bull; 2025</span>
+            </div>
+            <h3 class="mt-4 font-serif text-2xl font-bold italic text-alabaster">
+              Comparative Evaluation of Supervised Learning Classifiers Across Three Binary Classification Tasks
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-slateMuted">
+              UCSD COGS 118B Supervised Learning benchmark evaluating Support Vector Classifiers, K-Nearest Neighbors, Random Forests, and Adaptive Boosting across accuracy, runtime speed, model complexity, and cross-validation fold stability.
+            </p>
+          </div>
+          <div class="mt-6 border-t border-white/10 pt-4 font-mono text-[11px] text-slateMuted">
+            UCSD COGS 118B &bull; SVC, KNN, Random Forest, AdaBoost
+          </div>
+        </article>
+
+        <!-- Item 6: Seat Selection Strategies in Libraries -->
+        <article class="spotlight-card reveal-on-scroll flex flex-col justify-between p-7">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md border border-cobalt/40 bg-cobalt/15 px-2.5 py-1 font-mono text-[11px] font-medium text-blue-300">
+                COGNITIVE FIELD STUDY
+              </span>
+              <span class="font-mono text-xs text-slateMuted">Co-Author &bull; 2026</span>
+            </div>
+            <h3 class="mt-4 font-serif text-2xl font-bold italic text-alabaster">
+              Seat Selection Strategies in Libraries
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-slateMuted">
+              UCSD COGS 13 observational field research analyzing spatial self-sorting behaviors among university students relative to power outlets, tables, timing, and peer proximity.
+            </p>
+          </div>
+          <div class="mt-6 border-t border-white/10 pt-4 font-mono text-[11px] text-slateMuted">
+            UCSD COGS 13 &bull; Spatial Cognition &amp; Behavioral Ecology
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider mx-auto max-w-7xl"></div>
+
+  <!-- ========================================================================
+       SECTION 4: CIVIC COALITIONS & CAMPUS GOVERNANCE (ALL 5 ORGANIZATIONS)
+       ======================================================================== -->
+  <section id="coalitions" class="relative py-20 sm:py-28">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="reveal-on-scroll max-w-3xl">
+        <div class="font-mono text-xs uppercase tracking-[0.22em] text-gold">04 // CIVIC COALITIONS &amp; CAMPUS GOVERNANCE</div>
+        <h2 class="mt-3 font-serif text-4xl font-bold text-alabaster sm:text-5xl">
+          Allied Movements &amp; <span class="italic text-gold-light">Institutional Coalitions</span>
+        </h2>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Coalition 1 -->
+        <div class="spotlight-card reveal-on-scroll p-7">
+          <div class="flex items-center justify-between gap-2 font-mono text-xs text-gold-light">
+            <span>04/2024 &ndash; Present</span>
+            <span class="rounded border border-gold/30 bg-gold/10 px-2 py-0.5 text-[10px]">ACTIVE</span>
+          </div>
+          <h3 class="mt-3 font-serif text-2xl font-bold text-alabaster">
+            Asian and Pacific Islander Student Alliance (APSA) at UC San Diego
+          </h3>
+          <div class="mt-1.5 font-mono text-xs font-medium text-cobalt">
+            Political Action &amp; Awareness Coordinator
+          </div>
+          <p class="mt-4 text-sm leading-relaxed text-slateMuted">
+            Anti-surveillance campaigns, AAPI voter outreach, and hosting gubernatorial, congressional, and local candidates for the 2026 Midterm cycle.
+          </p>
+        </div>
+
+        <!-- Coalition 2 -->
+        <div class="spotlight-card reveal-on-scroll p-7">
+          <div class="flex items-center justify-between gap-2 font-mono text-xs text-gold-light">
+            <span>06/2026 &ndash; Present</span>
+            <span class="rounded border border-gold/30 bg-gold/10 px-2 py-0.5 text-[10px]">ACTIVE</span>
+          </div>
+          <h3 class="mt-3 font-serif text-2xl font-bold text-alabaster">
+            California Working Families Party
+          </h3>
+          <div class="mt-1.5 font-mono text-xs font-medium text-cobalt">
+            Member Representative, San Diego WFP
+          </div>
+          <p class="mt-4 text-sm leading-relaxed text-slateMuted">
+            Organizing young working professionals and college students, canvassing, tabling, and leading political education sessions.
+          </p>
+        </div>
+
+        <!-- Coalition 3 -->
+        <div class="spotlight-card reveal-on-scroll p-7">
+          <div class="flex items-center justify-between gap-2 font-mono text-xs text-gold-light">
+            <span>05/2025 &ndash; Present</span>
+            <span class="rounded border border-gold/30 bg-gold/10 px-2 py-0.5 text-[10px]">ACTIVE</span>
+          </div>
+          <h3 class="mt-3 font-serif text-2xl font-bold text-alabaster">
+            Blind Snakes Disabled Students Empowerment Group
+          </h3>
+          <div class="mt-1.5 font-mono text-xs font-medium text-cobalt">
+            Liaison with Students' Civil Liberties Union
+          </div>
+          <p class="mt-4 text-sm leading-relaxed text-slateMuted">
+            Co-led the successful campaign to establish the UCSD Disability Resource Hub; supported free Lyft medical rides and free testing supplies for disabled students.
+          </p>
+        </div>
+
+        <!-- Coalition 4 -->
+        <div class="spotlight-card reveal-on-scroll p-7">
+          <div class="font-mono text-xs text-slateMuted">10/2023 &ndash; 06/2024</div>
+          <h3 class="mt-3 font-serif text-2xl font-bold text-alabaster">
+            University of California Students' Association
+          </h3>
+          <div class="mt-1.5 font-mono text-xs font-medium text-cobalt">
+            Lobbyist &amp; Participant
+          </div>
+          <p class="mt-4 text-sm leading-relaxed text-slateMuted">
+            Campaigned to expand CalGrants and elevate students-of-color representation across statewide legislative priorities.
+          </p>
+        </div>
+
+        <!-- Coalition 5 -->
+        <div class="spotlight-card reveal-on-scroll p-7 md:col-span-2 lg:col-span-2">
+          <div class="font-mono text-xs text-slateMuted">09/2023 &ndash; 09/2024</div>
+          <h3 class="mt-3 font-serif text-2xl font-bold text-alabaster">
+            Rotaract at UC San Diego
+          </h3>
+          <div class="mt-1.5 font-mono text-xs font-medium text-cobalt">
+            Member
+          </div>
+          <p class="mt-4 text-sm leading-relaxed text-slateMuted">
+            Supported Rotary Foundation global Malaria relief initiatives and local Habitat for Humanity housing builds.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider mx-auto max-w-7xl"></div>
+
+  <!-- ========================================================================
+       SECTION 5: EDUCATION, CERTIFICATIONS & TECHNICAL ARSENAL
+       ======================================================================== -->
+  <section id="arsenal" class="relative py-20 sm:py-28">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="reveal-on-scroll max-w-3xl">
+        <div class="font-mono text-xs uppercase tracking-[0.22em] text-gold">05 // CREDENTIALS &amp; TECHNICAL ARSENAL</div>
+        <h2 class="mt-3 font-serif text-4xl font-bold text-alabaster sm:text-5xl">
+          Academic Foundation &amp; <span class="italic text-gold-light">Methodological Stack</span>
+        </h2>
+      </div>
+
+      <!-- Education & Certifications Cards -->
+      <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <!-- UCSD Card -->
+        <div class="spotlight-card reveal-on-scroll p-7">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-xs text-gold-light">07/2023 &ndash; 06/2027</span>
+            <span class="rounded-full border border-gold/40 bg-gold/15 px-3 py-0.5 font-mono text-xs font-semibold text-gold-light">
+              GPA: 3.94 (Honors)
+            </span>
+          </div>
+          <h3 class="mt-4 font-serif text-2xl font-bold text-alabaster">
+            University of California, San Diego
+          </h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-slateMuted">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"></span>
+              <span><strong class="text-alabaster">B.A. International Studies&ndash;Economics</strong> (Regional Focus: East Asia)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt"></span>
+              <span><strong class="text-alabaster">B.S. Cognitive Science</strong> (Specialization: Neural Computation and Machine Learning)</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- National Public School Card -->
+        <div class="spotlight-card reveal-on-scroll p-7">
+          <div class="font-mono text-xs text-slateMuted">06/2011 &ndash; 03/2023</div>
+          <h3 class="mt-4 font-serif text-2xl font-bold text-alabaster">
+            National Public School HSR Layout
+          </h3>
+          <p class="mt-2 font-mono text-xs text-cobalt">CBSE Diploma</p>
+          <p class="mt-4 text-sm leading-relaxed text-slateMuted">
+            Core Concentration: <span class="text-alabaster">Physics, Chemistry, Mathematics, English, and Economics</span>.
+          </p>
+        </div>
+
+        <!-- Certifications & AP Distinctions Card -->
+        <div class="spotlight-card reveal-on-scroll p-7">
+          <div class="font-mono text-xs text-gold-light">CERTIFICATIONS &amp; AP DISTINCTIONS</div>
+          <h3 class="mt-4 font-serif text-2xl font-bold text-alabaster">
+            Verified Credentials
+          </h3>
+          <ul class="mt-4 space-y-2 text-sm text-slateMuted">
+            <li class="flex items-start gap-2">
+              <span class="text-gold">&#9670;</span>
+              <span><strong class="text-alabaster">Machine Learning</strong> &mdash; Andrew Ng, Coursera</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-gold">&#9670;</span>
+              <span><strong class="text-alabaster">Financial Development &amp; Financial Inclusion</strong> &mdash; IMF, EdX</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-gold">&#9670;</span>
+              <span><strong class="text-alabaster">Intro to Microeconomics</strong> &mdash; Erasmus University, Coursera</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-cobalt">&#9670;</span>
+              <span><strong class="text-alabaster">AP Distinctions:</strong> AP Microeconomics (5), AP Statistics (4), AP Macroeconomics (4)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4-Pillar Skills Matrix -->
+      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <!-- Pillar 1: Languages & Computing -->
+        <div class="spotlight-card reveal-on-scroll p-7">
+          <div class="font-mono text-xs uppercase tracking-[0.18em] text-cobalt">PILLAR 01 // LANGUAGES &amp; COMPUTING</div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-cobalt/35 bg-cobalt/10 px-3 py-1.5 font-mono text-xs text-alabaster">Python</span>
+            <span class="rounded-lg border border-cobalt/35 bg-cobalt/10 px-3 py-1.5 font-mono text-xs text-alabaster">Java</span>
+            <span class="rounded-lg border border-cobalt/35 bg-cobalt/10 px-3 py-1.5 font-mono text-xs text-alabaster">R</span>
+            <span class="rounded-lg border border-cobalt/35 bg-cobalt/10 px-3 py-1.5 font-mono text-xs text-alabaster">Stata</span>
+            <span class="rounded-lg border border-cobalt/35 bg-cobalt/10 px-3 py-1.5 font-mono text-xs text-alabaster">C#</span>
+            <span class="rounded-lg border border-cobalt/35 bg-cobalt/10 px-3 py-1.5 font-mono text-xs text-alabaster">Git/GitHub</span>
+            <span class="rounded-lg border border-cobalt/35 bg-cobalt/10 px-3 py-1.5 font-mono text-xs text-alabaster">Excel/Sheets</span>
+          </div>
+        </div>
+
+        <!-- Pillar 2: Machine Learning & Data Engineering -->
+        <div class="spotlight-card reveal-on-scroll p-7">
+          <div class="font-mono text-xs uppercase tracking-[0.18em] text-gold-light">PILLAR 02 // MACHINE LEARNING &amp; DATA ENGINEERING</div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-gold/30 bg-gold/10 px-3 py-1.5 font-mono text-xs text-alabaster">Supervised &amp; Reinforcement Learning</span>
+            <span class="rounded-lg border border-gold/30 bg-gold/10 px-3 py-1.5 font-mono text-xs text-alabaster">Web Scraping &amp; Geolocation</span>
+            <span class="rounded-lg border border-gold/30 bg-gold/10 px-3 py-1.5 font-mono text-xs text-alabaster">Dataset Structuring</span>
+            <span class="rounded-lg border border-gold/30 bg-gold/10 px-3 py-1.5 font-mono text-xs text-alabaster">Entity Tagging</span>
+            <span class="rounded-lg border border-gold/30 bg-gold/10 px-3 py-1.5 font-mono text-xs text-alabaster">Data Cleaning</span>
+            <span class="rounded-lg border border-gold/30 bg-gold/10 px-3 py-1.5 font-mono text-xs text-alabaster">Versioning Standards</span>
+            <span class="rounded-lg border border-gold/30 bg-gold/10 px-3 py-1.5 font-mono text-xs text-alabaster">Source Provenance Tracking</span>
+            <span class="rounded-lg border border-gold/30 bg-gold/10 px-3 py-1.5 font-mono text-xs text-alabaster">QA/Spot-Testing</span>
+          </div>
+        </div>
+
+        <!-- Pillar 3: Policy, Economics & Strategy -->
+        <div class="spotlight-card reveal-on-scroll p-7">
+          <div class="font-mono text-xs uppercase tracking-[0.18em] text-gold-light">PILLAR 03 // POLICY, ECONOMICS &amp; STRATEGY</div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-xs text-alabaster">Stakeholder Mapping</span>
+            <span class="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-xs text-alabaster">Risk Analysis</span>
+            <span class="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-xs text-alabaster">International Relations</span>
+            <span class="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-xs text-alabaster">Federal &amp; Municipal Policy</span>
+            <span class="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-xs text-alabaster">Political Economy</span>
+            <span class="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-xs text-alabaster">Bookkeeping</span>
+            <span class="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-xs text-alabaster">Fundraising</span>
+            <span class="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-xs text-alabaster">Event Coordination</span>
+          </div>
+        </div>
+
+        <!-- Pillar 4: Spoken Languages -->
+        <div class="spotlight-card reveal-on-scroll p-7">
+          <div class="font-mono text-xs uppercase tracking-[0.18em] text-cobalt">PILLAR 04 // SPOKEN LANGUAGES</div>
+          <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div class="rounded-lg border border-white/10 bg-obsidian/70 p-3">
+              <div class="font-semibold text-alabaster">English</div>
+              <div class="mt-0.5 font-mono text-[11px] text-gold-light">Native</div>
+            </div>
+            <div class="rounded-lg border border-white/10 bg-obsidian/70 p-3">
+              <div class="font-semibold text-alabaster">Hindi</div>
+              <div class="mt-0.5 font-mono text-[11px] text-gold-light">Native</div>
+            </div>
+            <div class="rounded-lg border border-white/10 bg-obsidian/70 p-3">
+              <div class="font-semibold text-alabaster">Marathi</div>
+              <div class="mt-0.5 font-mono text-[11px] text-cobalt">Professional</div>
+            </div>
+            <div class="rounded-lg border border-white/10 bg-obsidian/70 p-3">
+              <div class="font-semibold text-alabaster">French</div>
+              <div class="mt-0.5 font-mono text-[11px] text-slateMuted">Working</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider mx-auto max-w-7xl"></div>
+
+  <!-- ========================================================================
+       SECTION 6: CONTACT, CONNECT & GITHUB PAGES CUSTOM DOMAIN DISPATCH
+       ======================================================================== -->
+  <section id="connect" class="relative py-20 sm:py-28">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="spotlight-card reveal-on-scroll p-8 sm:p-12">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <!-- Left Info & Links -->
+          <div class="lg:col-span-6">
+            <div class="font-mono text-xs uppercase tracking-[0.22em] text-gold">06 // DIRECT DISPATCH &amp; COLLABORATION</div>
+            <h2 class="mt-3 font-serif text-4xl font-bold text-alabaster sm:text-5xl">
+              Initiate a <span class="italic text-gold-light">Dialogue</span>
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-slateMuted">
+              For municipal policy inquiries, legislative coalition partnerships, AI governance research, or technical data collaborations in San Diego and beyond.
+            </p>
+
+            <div class="mt-8 space-y-4">
+              <a
+                href="https://github.com/sudoYan"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between rounded-xl border border-gold/30 bg-obsidian/80 px-5 py-4 transition hover:border-gold hover:bg-charcoalLight"
+              >
+                <div>
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-slateMuted">GitHub Repositories &amp; Code</div>
+                  <div class="mt-0.5 font-mono text-sm font-medium text-gold-light">https://github.com/sudoYan</div>
+                </div>
+                <span class="font-mono text-sm text-gold-light">&#8599;</span>
+              </a>
+
+              <div class="flex items-center justify-between rounded-xl border border-white/10 bg-obsidian/80 px-5 py-4">
+                <div>
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-slateMuted">Primary Jurisdiction &amp; Campus</div>
+                  <div class="mt-0.5 text-sm font-medium text-alabaster">San Diego, California &bull; UC San Diego</div>
+                </div>
+                <span class="font-mono text-xs text-cobalt">32.7157&deg; N</span>
+              </div>
+
+              <!-- Quick Copy GitHub Handle / Domain DNS Helper -->
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button
+                  type="button"
+                  id="copy-github-btn"
+                  class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-4 py-2.5 font-mono text-xs text-alabaster transition hover:border-gold/40 hover:text-gold-light"
+                >
+                  <span>Copy GitHub URL</span>
+                </button>
+                <button
+                  type="button"
+                  id="toggle-dns-guide"
+                  class="inline-flex items-center gap-2 rounded-lg border border-cobalt/40 bg-cobalt/10 px-4 py-2.5 font-mono text-xs text-blue-300 transition hover:border-cobalt hover:bg-cobalt/20"
+                >
+                  <span>Namecheap &rarr; GitHub Pages DNS Guide</span>
+                </button>
+              </div>
+
+              <!-- Collapsible Namecheap Custom Domain Reference Drawer -->
+              <div id="dns-guide-drawer" class="briefing-drawer">
+                <div class="briefing-inner">
+                  <div class="mt-3 rounded-xl border border-cobalt/30 bg-obsidian/90 p-4 font-mono text-xs leading-relaxed text-slateMuted">
+                    <div class="mb-2 font-semibold text-gold-light">GitHub Pages + Namecheap Custom Domain Setup:</div>
+                    <p class="mb-2">1. Add a <span class="text-alabaster">CNAME</span> file to your repo root containing your domain (e.g. <span class="text-gold-light">aryandixit.com</span>).</p>
+                    <p class="mb-1">2. In Namecheap <span class="text-alabaster">Advanced DNS</span>, add 4 <span class="text-alabaster">A Records</span> (<span class="text-alabaster">@</span>) pointing to:</p>
+                    <div class="mb-2 grid grid-cols-2 gap-1 rounded bg-charcoal p-2 text-[11px] text-blue-300">
+                      <span>185.199.108.153</span>
+                      <span>185.199.109.153</span>
+                      <span>185.199.110.153</span>
+                      <span>185.199.111.153</span>
+                    </div>
+                    <p>3. Add a <span class="text-alabaster">CNAME Record</span> (<span class="text-alabaster">www</span>) &rarr; <span class="text-gold-light">sudoyan.github.io.</span> and enable <span class="text-alabaster">Enforce HTTPS</span> in GitHub Pages settings.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Dispatch Form -->
+          <div class="lg:col-span-6">
+            <form id="dispatch-form" class="space-y-4 rounded-2xl border border-white/10 bg-obsidian/70 p-6 sm:p-8">
+              <div class="font-mono text-xs uppercase tracking-[0.18em] text-gold-light">Compose Briefing Note</div>
+              <div>
+                <label for="sender-name" class="block font-mono text-[11px] uppercase tracking-wider text-slateMuted">Name / Organization</label>
+                <input
+                  id="sender-name"
+                  type="text"
+                  required
+                  placeholder="e.g., Jane Doe — San Diego Policy Coalition"
+                  class="mt-1.5 w-full rounded-xl border border-white/15 bg-charcoal px-4 py-3 text-sm text-alabaster placeholder-slateMuted/50 focus:border-gold focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label for="sender-topic" class="block font-mono text-[11px] uppercase tracking-wider text-slateMuted">Portfolio Area</label>
+                <select
+                  id="sender-topic"
+                  class="mt-1.5 w-full rounded-xl border border-white/15 bg-charcoal px-4 py-3 text-sm text-alabaster focus:border-gold focus:outline-none"
+                >
+                  <option value="Municipal Oversight & Police Practices">Municipal Oversight &amp; Police Practices</option>
+                  <option value="Civil Liberties & Grassroots Coalition">Civil Liberties &amp; Grassroots Coalition</option>
+                  <option value="AI Governance & Neural Computation Research">AI Governance &amp; Neural Computation Research</option>
+                  <option value="Speaking, Press or General Inquiry">Speaking, Press or General Inquiry</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="sender-message" class="block font-mono text-[11px] uppercase tracking-wider text-slateMuted">Message</label>
+                <textarea
+                  id="sender-message"
+                  rows="4"
+                  required
+                  placeholder="Share context, timelines, or collaboration objectives..."
+                  class="mt-1.5 w-full rounded-xl border border-white/15 bg-charcoal px-4 py-3 text-sm text-alabaster placeholder-slateMuted/50 focus:border-gold focus:outline-none"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full rounded-xl bg-gradient-to-r from-gold to-gold-light px-6 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-obsidian shadow-[0_10px_28px_-8px_rgba(212,175,55,0.45)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-6px_rgba(212,175,55,0.6)]"
+              >
+                Format &amp; Copy Dispatch Brief
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       MONUMENTAL FOOTER
+       ======================================================================== -->
+  <footer class="border-t border-gold/15 bg-obsidian py-12">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6 lg:px-8">
+      <div class="text-center sm:text-left">
+        <div class="font-serif text-2xl font-bold tracking-[0.14em] text-alabaster">ARYAN DIXIT</div>
+        <p class="mt-1 font-mono text-xs text-slateMuted">
+          Civic Governance &bull; Grassroots Organizing &bull; Neural Computation
+        </p>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <a
+          href="https://github.com/sudoYan"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-xs text-gold-light transition hover:text-alabaster"
+        >
+          github.com/sudoYan &#8599;
+        </a>
+        <a
+          href="#top"
+          class="inline-flex items-center gap-2 rounded-lg border border-gold/30 bg-charcoal px-4 py-2 font-mono text-xs text-alabaster transition hover:border-gold hover:text-gold-light"
+        >
+          <span>Back to Top</span>
+          <span>&uarr;</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Non-Blocking Notification Toast (Replaces any browser alert) -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-6 opacity-0 transition-all duration-300"
+  >
+    <div class="flex items-center gap-3 rounded-xl border border-gold/45 bg-charcoal/95 px-5 py-3.5 text-xs font-medium text-alabaster shadow-[0_18px_40px_rgba(0,0,0,0.85)] backdrop-blur-xl">
+      <span class="h-2 w-2 rounded-full bg-gold-light"></span>
+      <span id="toast-message">Copied to clipboard.</span>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       INTERACTIVE ARCHITECTURE & KINETIC ANIMATION ENGINE
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. COMPLETE CAREER & CIVIC LEADERSHIP DOSSIER DATA (ALL 10 ROLES)
+         ---------------------------------------------------------------------- */
+      const EXPERIENCE_DATA = [
+        {
+          id: 'cpp-sd',
+          title: 'Commissioner on Police Practices',
+          organization: 'City of San Diego',
+          dates: '08/2026 – Present',
+          category: 'governance',
+          categoryLabel: 'Civic & Municipal Governance',
+          badge: 'MAYORAL & COUNCIL APPOINTMENT',
+          summary: 'Appointed by the San Diego City Council and Mayor to adjudicate complaints by and against SDPD regarding malpractice and excessive force.',
+          bullets: [
+            'Appointed by the San Diego City Council and Mayor to adjudicate complaints by and against SDPD regarding malpractice and excessive force.',
+            'Reviews confidential case reports, interviews, body-worn camera footage, and investigations.',
+            'Negotiates SDPD policy reforms including eliminating racially biased pretext stops.'
+          ],
+          defaultOpen: true
+        },
+        {
+          id: 'sclu-ed',
+          title: 'Executive Director & Co-Founder',
+          organization: "Students' Civil Liberties Union",
+          dates: '05/2024 – Present',
+          category: 'organizing',
+          categoryLabel: 'Movement & Labor Organizing',
+          badge: '6 CAMPUSES • 800+ BUSINESSES',
+          summary: "Co-founded and lead San Diego's largest youth organizing and advocacy organization, mobilizing across 6 campuses and passing landmark municipal sanctuary and anti-surveillance ordinances.",
+          bullets: [
+            "Co-founded and lead San Diego's largest youth organizing/advocacy organization.",
+            'Directed lobbying and grassroots advocacy on immigration sanctuary networks, anti-ALPR surveillance, and disability access with City Council, County departments, and nonprofits.',
+            "Generated/administered $20,000+ for advocacy, research, and mobilization (Disabled Students' Resource Center).",
+            'Organized hundreds of college students and community allies across 6 public higher education campuses in San Diego—repealing Border Patrol collaboration across universities, reinstating terminated visas for Californian international students, shutting down the Flock ALPR contract in San Diego, passing the CLEAR Ordinance to create county sanctuary spaces, and canvassing 800+ businesses.'
+          ],
+          defaultOpen: true
+        },
+        {
+          id: 'justice-workshop',
+          title: 'Deputy Organizer',
+          organization: 'The Justice Workshop',
+          dates: '10/2026 – 12/2026',
+          category: 'organizing',
+          categoryLabel: 'Movement & Labor Organizing',
+          badge: '2026 MIDTERMS • 200+ ATTENDEES',
+          summary: "Organized civic engagement activities and workshops around California ballot measures for the 2026 Midterm elections and led voter outreach for San Diego's Choice Voting reform.",
+          bullets: [
+            "Organized civic engagement activities and workshops around California ballot measures for the 2026 Midterm elections as part of Can't Stop California.",
+            'Organized "Proposition Parties" with 200+ working-professional attendees.',
+            "Led voter outreach for San Diego's Choice Voting electoral reform campaign."
+          ],
+          defaultOpen: false
+        },
+        {
+          id: 'teamsters-542',
+          title: 'Labor Summer Fellow',
+          organization: 'Teamsters Local 542',
+          dates: '06/2026 – 08/2026',
+          category: 'organizing',
+          categoryLabel: 'Movement & Labor Organizing',
+          badge: '3 CBA NEGOTIATIONS',
+          summary: "Selected for the UCSD Labor Center's Labor Summer program supporting freight workers and driving-related fields across San Diego and Imperial Counties.",
+          bullets: [
+            "Selected for the UCSD Labor Center's Labor Summer program supporting freight workers and driving-related fields across San Diego and Imperial Counties.",
+            'Contributed to 3 Collective Bargaining Agreement negotiations/renewals, early- and late-stage unionizing campaigns, and investigative labor research.'
+          ],
+          defaultOpen: false
+        },
+        {
+          id: 'as-ucsd-edi',
+          title: 'Associate Vice President & Director of External Affairs',
+          organization: 'AS UCSD Office of EDI',
+          dates: '11/2024 – 06/2026',
+          category: 'governance',
+          categoryLabel: 'Civic & Municipal Governance',
+          badge: '$80,000+ ADMINISTERED',
+          summary: "Managed and led the Office of Equity, Diversity and Inclusion, administering $80,000+ and spearheading San Diego's first centralized disability justice hub.",
+          bullets: [
+            'Managed and led the Office of Equity, Diversity and Inclusion, administering $80,000+ in collaboration with cultural and community groups via initiatives like the Organizing-for-Change Initiative.',
+            "Spearheaded creation of the Disability Resource Hub (San Diego's first centralized disability justice hub, headquartered at UCSD).",
+            'Liaised with 20+ student government departments, 500+ student organizations, and pan-Californian advocacy groups.',
+            'Drafted MOUs with UCSD for Spirituality-friendly Spaces, immigration enforcement communications, and disabled student protections.',
+            'Programmed educational events with 500+ attendees.'
+          ],
+          defaultOpen: false
+        },
+        {
+          id: 'pauseai-us',
+          title: 'Regional Coordinator',
+          organization: 'PauseAI US',
+          dates: '06/2025 – 09/2025',
+          category: 'research',
+          categoryLabel: 'Research, AI Policy & Finance',
+          badge: 'CA SB 53 & HR-1 POLICY',
+          summary: 'Bay Area regional coordinator intern advocating legislative guardrails for AI, supporting California SB 53 and lobbying State Senators and Assemblymembers.',
+          bullets: [
+            'Bay Area regional coordinator intern advocating legislative guardrails for AI.',
+            'Conducted demographic and community research supporting California SB 53 and removal of the AI regulation moratorium in HR-1.',
+            'Lobbied State Senators and Assemblymembers; built digital administration tools and campaign workflows.'
+          ],
+          defaultOpen: false
+        },
+        {
+          id: 'witness-ny',
+          title: 'Community Engagement Intern',
+          organization: 'Witness to Mass Incarceration New York',
+          dates: '05/2025 – 08/2025',
+          category: 'organizing',
+          categoryLabel: 'Movement & Labor Organizing',
+          badge: 'RE-ENTRY & DATA PIPELINES',
+          summary: 'Advanced re-entry advocacy for formerly incarcerated people and engineered searchable databases and real-time scraping pipelines for NY legislative and media outreach.',
+          bullets: [
+            'Advanced re-entry advocacy for formerly incarcerated people.',
+            'Engineered searchable databases and real-time scraping pipelines for outreach to NY legislators, LGBTQ businesses, and media agencies.',
+            "Coordinated events for New York Pride and Witness' Fashion Events."
+          ],
+          defaultOpen: false
+        },
+        {
+          id: 'applied-econ-ucsd',
+          title: 'Research Intern',
+          organization: 'Applied Economics Research Laboratory, UCSD',
+          dates: '04/2025 – 06/2025',
+          category: 'research',
+          categoryLabel: 'Research, AI Policy & Finance',
+          badge: 'IPUMS & GEOLOCATION',
+          summary: 'Cleaned, structured, and scraped demographic datasets using IPUMS and web sources for projects analyzing African social mobility across multi-dimensional indicators.',
+          bullets: [
+            'Cleaned, structured, and scraped demographic datasets using IPUMS and web sources for projects analyzing African social mobility across educational, ethnic, geographic, and regional dimensions.',
+            'Built automated scraping and geolocating tools.'
+          ],
+          defaultOpen: false
+        },
+        {
+          id: 'rutuchakra-india',
+          title: 'Director of Finance',
+          organization: 'RutuChakra India',
+          dates: '01/2018 – 05/2025',
+          category: 'research',
+          categoryLabel: 'Research, AI Policy & Finance',
+          badge: '$20,000+ • 20+ CHAPTERS',
+          summary: 'Managed $20,000+ in finances, fundraising, and sponsorships for a pan-India menstrual equity nonprofit while scaling 20+ chapters into independent operations.',
+          bullets: [
+            'Managed $20,000+ in finances, fundraising, crowdfunding portals, and sponsorships for a pan-India menstrual equity nonprofit.',
+            'Scaled 20+ chapters across India into independent operations; oversaw accounting, compliance, and leadership training.'
+          ],
+          defaultOpen: false
+        },
+        {
+          id: 'ccs-india',
+          title: 'Research Intern',
+          organization: 'Centre for Civil Society, Science & Technology Vertical',
+          dates: '08/2022 – 11/2022',
+          category: 'research',
+          categoryLabel: 'Research, AI Policy & Finance',
+          badge: '18 UNIVERSITIES • 75+ INDICATORS',
+          summary: 'Authored a comprehensive report on innovation ecosystems across 18 top-tier STEM universities evaluating 75+ indicators and National Innovation frameworks.',
+          bullets: [
+            'Authored a comprehensive report on innovation ecosystems across 18 top-tier STEM universities evaluating 75+ indicators and National Innovation frameworks.',
+            'Analyzed philanthropic institutions and high-net-worth individuals to guide project funding.'
+          ],
+          defaultOpen: false
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. RENDER FILTERABLE & EXPANDABLE CAREER DOSSIER
+         ---------------------------------------------------------------------- */
+      const experienceGrid = document.getElementById('experience-grid');
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      const toggleAllBtn = document.getElementById('toggle-all-briefings');
+      const toggleAllLabel = document.getElementById('toggle-all-label');
+      let currentFilter = 'all';
+      let allExpanded = false;
+
+      function renderExperienceCards(filter) {
+        if (!experienceGrid) return;
+        const filtered = filter === 'all'
+          ? EXPERIENCE_DATA
+          : EXPERIENCE_DATA.filter((item) => item.category === filter);
+
+        experienceGrid.innerHTML = filtered.map((role, index) => {
+          const isOpen = allExpanded || role.defaultOpen;
+          const isCobalt = role.category === 'research';
+          return `
+            <article class="spotlight-card p-7 transition-all duration-300" data-category="${role.category}">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="rounded-md border ${isCobalt ? 'border-cobalt/40 bg-cobalt/15 text-blue-300' : 'border-gold/35 bg-gold/10 text-gold-light'} px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider">
+                  ${role.badge}
+                </span>
+                <span class="font-mono text-xs text-slateMuted">${role.dates}</span>
+              </div>
+
+              <div class="mt-4">
+                <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">${role.organization}</div>
+                <h3 class="mt-1 font-serif text-2xl font-bold text-alabaster sm:text-[1.65rem]">
+                  ${role.title}
+                </h3>
+              </div>
+
+              <p class="mt-3 text-sm leading-relaxed text-slateMuted">
+                ${role.summary}
+              </p>
+
+              <!-- Expandable Full Briefing Drawer -->
+              <div id="drawer-${role.id}" class="briefing-drawer ${isOpen ? 'is-open' : ''}">
+                <div class="briefing-inner">
+                  <div class="mt-4 border-t border-white/10 pt-4">
+                    <div class="mb-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-gold-light">
+                      Operational &amp; Policy Briefing
+                    </div>
+                    <ul class="space-y-2.5 text-sm leading-relaxed text-alabaster/90">
+                      ${role.bullets.map((bullet) => `
+                        <li class="flex items-start gap-2.5">
+                          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${isCobalt ? 'bg-cobalt' : 'bg-gold'}"></span>
+                          <span>${bullet}</span>
+                        </li>
+                      `).join('')}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
+                <span class="font-mono text-[11px] text-slateMuted">${role.categoryLabel}</span>
+                <button
+                  type="button"
+                  data-drawer-target="drawer-${role.id}"
+                  aria-expanded="${isOpen ? 'true' : 'false'}"
+                  class="briefing-toggle inline-flex items-center gap-1.5 font-mono text-xs font-medium text-gold-light transition hover:text-alabaster"
+                >
+                  <span class="toggle-text">${isOpen ? 'Collapse Briefing' : 'Expand Full Briefing'}</span>
+                  <span class="toggle-arrow inline-block transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}">&darr;</span>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Re-attach spotlight & drawer listeners for newly rendered cards
+        attachSpotlightEffects();
+        attachDrawerToggles();
+      }
+
+      function attachDrawerToggles() {
+        document.querySelectorAll('.briefing-toggle').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-drawer-target');
+            const drawer = document.getElementById(targetId);
+            if (!drawer) return;
+            const willOpen = !drawer.classList.contains('is-open');
+            drawer.classList.toggle('is-open', willOpen);
+            btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            const textEl = btn.querySelector('.toggle-text');
+            const arrowEl = btn.querySelector('.toggle-arrow');
+            if (textEl) textEl.textContent = willOpen ? 'Collapse Briefing' : 'Expand Full Briefing';
+            if (arrowEl) arrowEl.classList.toggle('rotate-180', willOpen);
+          });
+        });
+      }
+
+      filterTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          currentFilter = tab.getAttribute('data-filter') || 'all';
+          filterTabs.forEach((t) => {
+            const isSelected = t === tab;
+            t.classList.toggle('active', isSelected);
+            t.classList.toggle('border-gold', isSelected);
+            t.classList.toggle('bg-gold/15', isSelected);
+            t.classList.toggle('text-gold-light', isSelected);
+            t.classList.toggle('shadow-[0_0_20px_rgba(212,175,55,0.16)]', isSelected);
+            t.classList.toggle('border-white/15', !isSelected);
+            t.classList.toggle('bg-charcoal/80', !isSelected);
+            t.classList.toggle('text-slateMuted', !isSelected);
+          });
+          renderExperienceCards(currentFilter);
+        });
+      });
+
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener('click', () => {
+          allExpanded = !allExpanded;
+          if (toggleAllLabel) {
+            toggleAllLabel.textContent = allExpanded ? 'Collapse All Briefings' : 'Expand All Briefings';
+          }
+          renderExperienceCards(currentFilter);
+        });
+      }
+
+      renderExperienceCards('all');
+
+      /* ----------------------------------------------------------------------
+         3. INTERACTIVE 3D TILT & RADIAL SPOTLIGHT CARDS
+         ---------------------------------------------------------------------- */
+      function attachSpotlightEffects() {
+        const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        document.querySelectorAll('.spotlight-card').forEach((card) => {
+          if (card.dataset.spotlightBound === 'true') return;
+          card.dataset.spotlightBound = 'true';
+
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+
+            if (supportsHover && !reducedMotion) {
+              const centerX = rect.width / 2;
+              const centerY = rect.height / 2;
+              const rotateX = ((y - centerY) / centerY) * -2.2;
+              const rotateY = ((x - centerX) / centerX) * 2.2;
+              card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-2px)`;
+            }
+          });
+
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+          });
+        });
+      }
+
+      attachSpotlightEffects();
+
+      /* ----------------------------------------------------------------------
+         4. DYNAMIC HERO ROLE TICKER
+         ---------------------------------------------------------------------- */
+      const ROLES = [
+        'Commissioner on Police Practices • City of San Diego',
+        "Executive Director & Co-Founder • Students' Civil Liberties Union",
+        'Neural Computation & Political Economy Scholar • UC San Diego',
+        'Civic Technologist & Legislative Policy Strategist'
+      ];
+      const tickerEl = document.getElementById('role-ticker');
+      let roleIdx = 0;
+
+      if (tickerEl) {
+        setInterval(() => {
+          tickerEl.classList.add('ticker-exit');
+          setTimeout(() => {
+            roleIdx = (roleIdx + 1) % ROLES.length;
+            tickerEl.textContent = ROLES[roleIdx];
+            tickerEl.classList.remove('ticker-exit');
+            tickerEl.classList.add('ticker-enter');
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                tickerEl.classList.remove('ticker-enter');
+              });
+            });
+          }, 420);
+        }, 3800);
+      }
+
+      /* ----------------------------------------------------------------------
+         5. SCROLL-TRIGGERED IMPACT TELEMETRY COUNTERS & SECTION REVEALS
+         ---------------------------------------------------------------------- */
+      let countersAnimated = false;
+
+      function animateCounters() {
+        if (countersAnimated) return;
+        countersAnimated = true;
+
+        document.querySelectorAll('.telemetry-counter').forEach((el) => {
+          const target = parseFloat(el.getAttribute('data-target') || '0');
+          const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+          const prefix = el.getAttribute('data-prefix') || '';
+          const suffix = el.getAttribute('data-suffix') || '';
+          const duration = 1800;
+          const startTime = performance.now();
+
+          function update(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = target * eased;
+
+            const formatted = decimals > 0
+              ? current.toFixed(decimals)
+              : Math.round(current).toLocaleString('en-US');
+
+            el.textContent = `${prefix}${formatted}${suffix}`;
+
+            if (progress < 1) {
+              requestAnimationFrame(update);
+            } else {
+              const finalFormatted = decimals > 0
+                ? target.toFixed(decimals)
+                : target.toLocaleString('en-US');
+              el.textContent = `${prefix}${finalFormatted}${suffix}`;
+            }
+          }
+
+          requestAnimationFrame(update);
+        });
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              if (entry.target.id === 'telemetry-strip') {
+                animateCounters();
+              }
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
+
+      /* ----------------------------------------------------------------------
+         6. TOP GOLD SCROLL PROGRESS HAIRLINE & MOBILE NAV MENU
+         ---------------------------------------------------------------------- */
+      const scrollProgress = document.getElementById('scroll-progress');
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!scrollProgress) return;
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+          const pct = docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 0;
+          scrollProgress.style.width = `${pct}%`;
+        },
+        { passive: true }
+      );
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', (!isHidden).toString());
+          if (iconOpen && iconClose) {
+            iconOpen.classList.toggle('hidden', !isHidden);
+            iconClose.classList.toggle('hidden', isHidden);
+          }
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            if (iconOpen && iconClose) {
+              iconOpen.classList.remove('hidden');
+              iconClose.classList.add('hidden');
+            }
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         7. CUSTOM TOAST NOTIFICATIONS, CLIPBOARD & DNS DRAWER
+         ---------------------------------------------------------------------- */
+      const toastBanner = document.getElementById('toast-banner');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimeout = null;
+
+      function showToast(msg) {
+        if (!toastBanner || !toastMessage) return;
+        toastMessage.textContent = msg;
+        toastBanner.classList.remove('opacity-0', 'translate-y-6');
+        toastBanner.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastBanner.classList.add('opacity-0', 'translate-y-6');
+          toastBanner.classList.remove('opacity-100', 'translate-y-0');
+        }, 3400);
+      }
+
+      function copyTextSafe(text, successMsg) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (err) {
+          showToast('Unable to access clipboard automatically.');
+        }
+        document.body.removeChild(textarea);
+      }
+
+      const copyGithubBtn = document.getElementById('copy-github-btn');
+      if (copyGithubBtn) {
+        copyGithubBtn.addEventListener('click', () => {
+          copyTextSafe('https://github.com/sudoYan', 'Copied https://github.com/sudoYan to clipboard.');
+        });
+      }
+
+      const toggleDnsGuideBtn = document.getElementById('toggle-dns-guide');
+      const dnsGuideDrawer = document.getElementById('dns-guide-drawer');
+      if (toggleDnsGuideBtn && dnsGuideDrawer) {
+        toggleDnsGuideBtn.addEventListener('click', () => {
+          dnsGuideDrawer.classList.toggle('is-open');
+        });
+      }
+
+      const dispatchForm = document.getElementById('dispatch-form');
+      if (dispatchForm) {
+        dispatchForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('sender-name').value.trim();
+          const topic = document.getElementById('sender-topic').value;
+          const message = document.getElementById('sender-message').value.trim();
+          const formatted = `TO: Aryan Dixit (github.com/sudoYan)\nFROM: ${name}\nTOPIC: ${topic}\n\n${message}`;
+          copyTextSafe(formatted, 'Formatted dispatch brief copied to clipboard.');
+          dispatchForm.reset();
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         8. FULL-BLEED HTML5 CANVAS NEURAL-CIVIC CONSTELLATION
+         ---------------------------------------------------------------------- */
+      function initConstellation() {
+        const canvas = document.getElementById('constellation-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let nodes = [];
+        const pointer = { x: -9999, y: -9999, active: false };
+
+        function resizeCanvas() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          width = rect.width;
+          height = rect.height;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const targetCount = Math.min(Math.max(Math.floor((width * height) / 14500), 34), 95);
+          nodes = Array.from({ length: targetCount }, (_, i) => {
+            const isGold = i % 3 !== 0;
+            return {
+              x: Math.random() * width,
+              y: Math.random() * height,
+              vx: (Math.random() - 0.5) * 0.42,
+              vy: (Math.random() - 0.5) * 0.42,
+              radius: isGold ? Math.random() * 1.9 + 1.2 : Math.random() * 1.7 + 1.0,
+              isGold,
+              phase: Math.random() * Math.PI * 2,
+              depth: 0.65 + Math.random() * 0.55
+            };
+          });
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        canvas.addEventListener('mousemove', (e) => {
+          const rect = canvas.getBoundingClientRect();
+          pointer.x = e.clientX - rect.left;
+          pointer.y = e.clientY - rect.top;
+          pointer.active = true;
+        });
+
+        canvas.addEventListener('mouseleave', () => {
+          pointer.active = false;
+        });
+
+        canvas.addEventListener(
+          'touchmove',
+          (e) => {
+            if (e.touches.length > 0) {
+              const rect = canvas.getBoundingClientRect();
+              pointer.x = e.touches[0].clientX - rect.left;
+              pointer.y = e.touches[0].clientY - rect.top;
+              pointer.active = true;
+            }
+          },
+          { passive: true }
+        );
+
+        canvas.addEventListener('touchend', () => {
+          pointer.active = false;
+        });
+
+        let tick = 0;
+
+        function drawFrame() {
+          ctx.clearRect(0, 0, width, height);
+          tick += 0.015;
+
+          const scrollOffset = (window.scrollY || 0) * 0.14;
+          const connectionDist = Math.min(Math.max(width * 0.12, 115), 175);
+          const pointerDist = 195;
+
+          // Update node positions with gentle drift & gravitational cursor magnetism
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            if (!reducedMotion) {
+              n.x += n.vx * n.depth;
+              n.y += n.vy * n.depth;
+
+              if (n.x < -20) n.x = width + 20;
+              if (n.x > width + 20) n.x = -20;
+              if (n.y < -20) n.y = height + 20;
+              if (n.y > height + 20) n.y = -20;
+
+              if (pointer.active) {
+                const dx = pointer.x - n.x;
+                const dy = pointer.y - n.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist > 18 && dist < pointerDist) {
+                  const force = (1 - dist / pointerDist) * 0.018;
+                  n.x += dx * force;
+                  n.y += dy * force;
+                }
+              }
+            }
+          }
+
+          // Draw synaptic links between neighboring nodes
+          for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            const ay = a.y - scrollOffset * (a.depth - 0.5);
+
+            for (let j = i + 1; j < nodes.length; j++) {
+              const b = nodes[j];
+              const by = b.y - scrollOffset * (b.depth - 0.5);
+              const dx = a.x - b.x;
+              const dy = ay - by;
+              const dist = Math.hypot(dx, dy);
+
+              if (dist < connectionDist) {
+                const alpha = (1 - dist / connectionDist) * 0.28;
+                ctx.beginPath();
+                ctx.moveTo(a.x, ay);
+                ctx.lineTo(b.x, by);
+                if (a.isGold && b.isGold) {
+                  ctx.strokeStyle = `rgba(212, 175, 55, ${alpha.toFixed(3)})`;
+                } else if (!a.isGold && !b.isGold) {
+                  ctx.strokeStyle = `rgba(59, 130, 246, ${(alpha * 0.95).toFixed(3)})`;
+                } else {
+                  ctx.strokeStyle = `rgba(180, 175, 210, ${(alpha * 0.85).toFixed(3)})`;
+                }
+                ctx.lineWidth = 0.85;
+                ctx.stroke();
+              }
+            }
+
+            // Draw luminous filament to cursor when active
+            if (pointer.active) {
+              const pdx = pointer.x - a.x;
+              const pdy = pointer.y - ay;
+              const pdist = Math.hypot(pdx, pdy);
+              if (pdist < pointerDist) {
+                const pAlpha = (1 - pdist / pointerDist) * 0.45;
+                ctx.beginPath();
+                ctx.moveTo(a.x, ay);
+                ctx.lineTo(pointer.x, pointer.y);
+                ctx.strokeStyle = a.isGold
+                  ? `rgba(240, 214, 138, ${pAlpha.toFixed(3)})`
+                  : `rgba(59, 130, 246, ${pAlpha.toFixed(3)})`;
+                ctx.lineWidth = 1.05;
+                ctx.stroke();
+              }
+            }
+          }
+
+          // Draw glowing neural & civic nodes
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            const ny = n.y - scrollOffset * (n.depth - 0.5);
+            const pulse = 0.72 + Math.sin(tick + n.phase) * 0.28;
+
+            ctx.beginPath();
+            ctx.arc(n.x, ny, n.radius * pulse, 0, Math.PI * 2);
+            if (n.isGold) {
+              ctx.fillStyle = `rgba(240, 214, 138, ${(0.75 * pulse).toFixed(3)})`;
+              ctx.shadowColor = 'rgba(212, 175, 55, 0.65)';
+              ctx.shadowBlur = 8;
+            } else {
+              ctx.fillStyle = `rgba(96, 165, 250, ${(0.72 * pulse).toFixed(3)})`;
+              ctx.shadowColor = 'rgba(59, 130, 246, 0.65)';
+              ctx.shadowBlur = 8;
+            }
+            ctx.fill();
+            ctx.shadowBlur = 0;
+          }
+
+          requestAnimationFrame(drawFrame);
+        }
+
+        requestAnimationFrame(drawFrame);
+      }
+
+      window.addEventListener('load', initConstellation);
+    })();
+  </script>
+</body>
+</html>
