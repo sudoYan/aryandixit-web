@@ -6,18 +6,21 @@
     <meta name="theme-color" content="#eaf4f8" />
     <meta
       name="description"
-      content="Aryan Dixit is a UC San Diego student, civic organizer, and Commissioner on Police Practices in San Diego."
+      content="Aryan Dixit is a UC San Diego student, Executive Director of the Students' Civil Liberties Union, and Commissioner on Police Practices in San Diego."
     />
     <meta property="og:title" content="Aryan Dixit" />
     <meta
       property="og:description"
-      content="A little about my story, the work I care about, and what I am doing now."
+      content="My story and what I'm looking for next."
     />
     <meta
       property="og:image"
-      content="https://cdn.soloist.ai/ec6be61f-fde4-4b80-9703-6be70c4bb3e7/25c03775-6e16-4c15-8701-511b6b32cf0f_1040x1040.webp"
+      content="aryandixit.jpg"
     />
     <title>Aryan Dixit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet" />
     <style>
       :root {
         color-scheme: light;
@@ -27,6 +30,8 @@
         --yellow: #f2cf19;
         --ink: #1c3440;
         --muted: #526a75;
+        --leaf: #58744f;
+        --petal: #fffef8;
         --line: rgba(28, 52, 64, 0.16);
         --content: 1160px;
         --curve: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -40,7 +45,7 @@
 
       html {
         scroll-behavior: smooth;
-        scroll-padding-top: 1.5rem;
+        scroll-padding-top: 5rem;
       }
 
       body {
@@ -79,8 +84,16 @@
         margin-inline: auto;
       }
 
+      .svg-library {
+        position: absolute;
+        width: 0;
+        height: 0;
+        overflow: hidden;
+      }
+
       .site-header {
-        position: relative;
+        position: sticky;
+        top: 0;
         z-index: 2;
         background: var(--blue);
       }
@@ -94,10 +107,19 @@
       }
 
       .wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-family: "Bungee", Impact, sans-serif;
         font-size: 0.92rem;
-        font-weight: 650;
-        letter-spacing: 0.02em;
+        letter-spacing: 0.01em;
         text-decoration: none;
+      }
+
+      .wordmark-flower {
+        width: 25px;
+        height: 25px;
+        flex: 0 0 auto;
       }
 
       .nav-links {
@@ -114,6 +136,83 @@
 
       .mobile-nav {
         display: none;
+      }
+
+      .journey-thread {
+        position: fixed;
+        z-index: 5;
+        top: 50%;
+        left: max(12px, calc((100vw - var(--content)) / 2 - 68px));
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+        transform: translateY(-50%);
+      }
+
+      .journey-thread::before {
+        position: absolute;
+        z-index: -1;
+        top: 6px;
+        bottom: 6px;
+        left: 11px;
+        width: 2px;
+        background: var(--leaf);
+        content: "";
+      }
+
+      .journey-thread a {
+        position: relative;
+        display: grid;
+        width: 24px;
+        height: 24px;
+        place-items: center;
+        text-decoration: none;
+      }
+
+      .journey-thread svg {
+        width: 23px;
+        height: 23px;
+        overflow: visible;
+        transition: transform 220ms var(--curve);
+      }
+
+      .journey-thread a:hover svg,
+      .journey-thread a:focus-visible svg {
+        transform: rotate(18deg) scale(1.12);
+      }
+
+      .journey-thread a::after {
+        position: absolute;
+        top: 50%;
+        left: 32px;
+        padding: 3px 7px;
+        background: var(--ink);
+        color: var(--paper);
+        content: attr(data-label);
+        font-size: 0.72rem;
+        line-height: 1.4;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-50%) translateX(-3px);
+        transition: opacity 140ms ease, transform 140ms ease;
+        white-space: nowrap;
+      }
+
+      .journey-thread a:hover::after,
+      .journey-thread a:focus-visible::after {
+        opacity: 1;
+        transform: translateY(-50%) translateX(0);
+      }
+
+      .js .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 620ms var(--curve), transform 620ms var(--curve);
+      }
+
+      .js .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
       }
 
       .hero {
@@ -158,16 +257,16 @@
 
       h1,
       h2 {
-        font-family: Georgia, "Times New Roman", serif;
+        font-family: "Bungee", Impact, sans-serif;
         font-weight: 400;
-        letter-spacing: -0.035em;
+        letter-spacing: 0;
       }
 
       h1 {
         max-width: 680px;
         margin: 20px 0 22px;
-        font-size: clamp(3.35rem, 8vw, 6.8rem);
-        line-height: 0.98;
+        font-size: clamp(3.1rem, 7.2vw, 6rem);
+        line-height: 1.08;
       }
 
       h1 span {
@@ -227,6 +326,7 @@
         z-index: 0;
         inset: 34px 0 0 46px;
         background: var(--yellow);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M4 28c9-2 12-10 15-20M15 22c-2-7-8-7-10-6 2 6 5 8 10 6Zm4-9c2-6 8-7 11-5-2 6-6 8-11 5Z' fill='none' stroke='%2358744f' stroke-width='1.5'/%3E%3Ccircle cx='24' cy='25' r='2' fill='%23fffef8'/%3E%3C/svg%3E");
         content: "";
       }
 
@@ -259,9 +359,80 @@
         height: clamp(50px, 8vw, 104px);
       }
 
+      .curve .vine {
+        fill: none;
+        stroke: var(--leaf);
+        stroke-linecap: round;
+        stroke-width: 2;
+        vector-effect: non-scaling-stroke;
+      }
+
+      .curve .bloom {
+        overflow: visible;
+      }
+
+      .opportunities {
+        position: relative;
+        overflow: hidden;
+        padding: 82px 0 126px;
+        background: var(--yellow);
+      }
+
+      .shirt-print {
+        position: absolute;
+        z-index: 0;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.22;
+        pointer-events: none;
+      }
+
+      .opportunities > .wrap {
+        position: relative;
+        z-index: 1;
+      }
+
+      .opportunities > .curve {
+        z-index: 2;
+      }
+
+      .opportunities-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+        gap: 36px;
+      }
+
+      .opportunities .section-label {
+        color: #4c451d;
+      }
+
+      .opportunities h2 {
+        max-width: 760px;
+        margin-bottom: 16px;
+      }
+
+      .opportunities-copy {
+        max-width: 740px;
+        margin: 0;
+        color: #3e4e47;
+        font-size: 1.02rem;
+      }
+
+      .opportunities .button {
+        flex: 0 0 auto;
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .opportunities .button:hover {
+        background: #294957;
+      }
+
       .story {
         position: relative;
-        padding: 90px 0 150px;
+        padding: 88px 0 142px;
         background: var(--paper);
       }
 
@@ -279,8 +450,8 @@
       h2 {
         max-width: 700px;
         margin-bottom: 24px;
-        font-size: clamp(2.4rem, 5vw, 4.2rem);
-        line-height: 1.05;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        line-height: 1.2;
       }
 
       .story-copy {
@@ -291,38 +462,6 @@
 
       .story-copy p:last-child {
         margin-bottom: 0;
-      }
-
-      .timeline {
-        margin: 38px 0 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .timeline li {
-        display: grid;
-        grid-template-columns: 90px 1fr;
-        gap: 18px;
-        padding: 18px 0;
-        border-top: 1px solid var(--line);
-      }
-
-      .timeline time {
-        color: #344f5c;
-        font-size: 0.88rem;
-        font-weight: 650;
-        font-variant-numeric: tabular-nums;
-      }
-
-      .timeline p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.95rem;
-      }
-
-      .timeline strong {
-        color: var(--ink);
-        font-weight: 650;
       }
 
       .rally {
@@ -347,58 +486,155 @@
         object-position: center;
       }
 
-      .now {
+      .experience {
         position: relative;
-        padding: 90px 0 150px;
+        padding: 84px 0 136px;
         background: var(--blue);
       }
 
-      .now-intro {
-        display: flex;
-        align-items: end;
-        justify-content: space-between;
-        gap: 40px;
+      .section-intro {
+        max-width: 760px;
         margin-bottom: 42px;
       }
 
-      .now-intro h2 {
-        margin-bottom: 0;
+      .section-intro h2 {
+        margin-bottom: 16px;
       }
 
-      .now-intro p {
-        max-width: 390px;
-        margin-bottom: 4px;
+      .section-intro > p:last-child {
+        max-width: 630px;
+        margin-bottom: 0;
         color: var(--muted);
       }
 
-      .now-grid {
+      .experience-list {
+        position: relative;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .experience-list::before {
+        position: absolute;
+        top: 16px;
+        bottom: 16px;
+        left: 7px;
+        width: 2px;
+        background: var(--leaf);
+        content: "";
+      }
+
+      .experience-list li {
+        position: relative;
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 50px;
+        grid-template-columns: 156px minmax(0, 1fr);
+        gap: 26px;
+        padding: 0 0 32px 32px;
       }
 
-      .now-item {
-        padding-top: 19px;
-        border-top: 2px solid var(--yellow);
+      .experience-list li:last-child {
+        padding-bottom: 0;
       }
 
-      .now-item h3 {
-        margin-bottom: 12px;
+      .experience-list li::before {
+        content: none;
+      }
+
+      .timeline-flower {
+        position: absolute;
+        top: 1px;
+        left: -3px;
+        width: 22px;
+        height: 22px;
+      }
+
+      .experience-list time {
+        padding-top: 1px;
+        color: var(--muted);
+        font-size: 0.88rem;
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .experience-list h3 {
+        margin-bottom: 5px;
         font-family: Georgia, "Times New Roman", serif;
-        font-size: clamp(1.5rem, 2.4vw, 2rem);
+        font-size: clamp(1.35rem, 2.4vw, 1.75rem);
         font-weight: 400;
-        line-height: 1.15;
+        line-height: 1.2;
       }
 
-      .now-item p {
-        max-width: 490px;
-        margin-bottom: 16px;
-        color: #405864;
-      }
-
-      .now-item a {
+      .experience-list .role {
+        margin-bottom: 7px;
+        color: var(--ink);
         font-size: 0.9rem;
         font-weight: 650;
+      }
+
+      .experience-list .detail {
+        max-width: 760px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
+      .skills {
+        position: relative;
+        padding: 84px 0 136px;
+        background: var(--paper);
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 56px;
+      }
+
+      .skill-group {
+        padding: 22px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .skill-group h3 {
+        margin-bottom: 8px;
+        font-size: 1rem;
+        font-weight: 650;
+      }
+
+      .skill-group p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
+      .contact {
+        position: relative;
+        overflow: hidden;
+        padding: 80px 0 108px;
+        background: var(--blue-deep);
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+        gap: 40px;
+      }
+
+      .contact h2 {
+        margin-bottom: 16px;
+      }
+
+      .contact p:last-child {
+        max-width: 620px;
+        margin-bottom: 0;
+        color: var(--muted);
+      }
+
+      .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
       }
 
       .site-footer {
@@ -415,8 +651,8 @@
 
       .footer-name {
         margin: 0;
+        font-family: "Bungee", Impact, sans-serif;
         font-size: 0.92rem;
-        font-weight: 650;
       }
 
       .footer-links {
@@ -508,9 +744,23 @@
           justify-self: center;
         }
 
+        .opportunities,
         .story,
-        .now {
+        .experience,
+        .skills,
+        .contact {
           padding: 68px 0 126px;
+        }
+
+        .opportunities-grid,
+        .contact-grid {
+          grid-template-columns: 1fr;
+          align-items: start;
+          gap: 24px;
+        }
+
+        .opportunities .button {
+          justify-self: start;
         }
 
         .rally {
@@ -518,18 +768,15 @@
           margin: 22px auto 0;
         }
 
-        .now-intro {
-          display: block;
-          margin-bottom: 32px;
-        }
-
-        .now-intro p {
-          margin: 20px 0 0;
-        }
-
-        .now-grid {
+        .experience-list li {
           grid-template-columns: 1fr;
-          gap: 34px;
+          gap: 4px;
+          padding-bottom: 28px;
+        }
+
+        .skills-grid {
+          grid-template-columns: 1fr;
+          gap: 0;
         }
       }
 
@@ -540,15 +787,16 @@
           gap: 16px;
         }
 
-        .timeline li {
-          grid-template-columns: 74px 1fr;
-          gap: 12px;
-        }
-
         .footer-row {
           align-items: flex-start;
           flex-direction: column;
           gap: 14px;
+        }
+      }
+
+      @media (max-width: 1000px) {
+        .journey-thread {
+          display: none;
         }
       }
 
@@ -559,49 +807,78 @@
           scroll-behavior: auto !important;
           transition-duration: 0.01ms !important;
         }
+
+        .js .reveal {
+          opacity: 1;
+          transform: none;
+        }
       }
     </style>
   </head>
   <body>
+    <svg class="svg-library" aria-hidden="true" focusable="false">
+      <symbol id="jasmine-bloom" viewBox="0 0 64 64">
+        <g fill="#fffef8" stroke="#58744f" stroke-width="1.2">
+          <ellipse cx="32" cy="17" rx="8" ry="14" />
+          <ellipse cx="32" cy="17" rx="8" ry="14" transform="rotate(72 32 32)" />
+          <ellipse cx="32" cy="17" rx="8" ry="14" transform="rotate(144 32 32)" />
+          <ellipse cx="32" cy="17" rx="8" ry="14" transform="rotate(216 32 32)" />
+          <ellipse cx="32" cy="17" rx="8" ry="14" transform="rotate(288 32 32)" />
+        </g>
+        <circle cx="32" cy="32" r="5" fill="#f2cf19" stroke="#58744f" stroke-width="1.2" />
+        <path d="M38 43c9-4 16 1 21 9-9 4-16 0-21-9Zm-4 5c-8-4-15 0-20 8 9 4 16 0 20-8Z" fill="#58744f" />
+      </symbol>
+    </svg>
+
     <header class="site-header">
       <div class="wrap nav">
-        <a class="wordmark" href="#top" aria-label="Aryan Dixit, home">Aryan Dixit</a>
+        <a class="wordmark" href="#top" aria-label="Aryan Dixit, home">
+          <svg class="wordmark-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
+          Aryan Dixit
+        </a>
         <nav class="nav-links" aria-label="Main navigation">
-          <a href="#story">My story</a>
-          <a href="#now">What I do now</a>
+          <a href="#opportunities">Opportunities</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
         </nav>
         <details class="mobile-nav">
           <summary aria-label="Open navigation">Menu</summary>
           <nav class="mobile-nav-links" aria-label="Mobile navigation">
-            <a href="#story">My story</a>
-            <a href="#now">What I do now</a>
+            <a href="#opportunities">Opportunities</a>
+            <a href="#experience">Experience</a>
+            <a href="#skills">Skills</a>
             <a href="#contact">Contact</a>
           </nav>
         </details>
       </div>
     </header>
 
+    <nav class="journey-thread" aria-label="Page chapters">
+      <a href="#opportunities" data-label="Opportunities" aria-label="Jump to opportunities"><svg aria-hidden="true"><use href="#jasmine-bloom" /></svg></a>
+      <a href="#experience" data-label="Experience" aria-label="Jump to experience"><svg aria-hidden="true"><use href="#jasmine-bloom" /></svg></a>
+      <a href="#skills" data-label="Skills" aria-label="Jump to skills"><svg aria-hidden="true"><use href="#jasmine-bloom" /></svg></a>
+      <a href="#contact" data-label="Contact" aria-label="Jump to contact"><svg aria-hidden="true"><use href="#jasmine-bloom" /></svg></a>
+    </nav>
+
     <main>
       <section class="hero" id="top" aria-labelledby="intro-title">
         <div class="wrap hero-grid">
           <div>
-            <p class="eyebrow">San Diego · UC San Diego</p>
+            <p class="eyebrow">San Diego · California</p>
             <h1 id="intro-title">I'm Aryan <span>Dixit.</span></h1>
             <p class="hero-copy">
-              I study how systems work—and organize with people to make them work better.
-              My time is split between civic accountability, student-led advocacy, and
-              cognitive science.
+              Student, Researcher, and Community Organizer. I think about structures of power and how to create more just and equitable systems.
             </p>
             <div class="hero-actions">
-              <a class="button" href="#story">Get to know me</a>
-              <a class="text-link" href="#now">What I'm doing now <span aria-hidden="true">↓</span></a>
+              <a class="button" href="#opportunities">What I'm looking for</a>
+              <a class="text-link" href="#experience">Follow my story <span aria-hidden="true">↓</span></a>
             </div>
           </div>
 
           <figure class="portrait">
             <img
-              src="https://cdn.soloist.ai/ec6be61f-fde4-4b80-9703-6be70c4bb3e7/25c03775-6e16-4c15-8701-511b6b32cf0f_1040x1040.webp"
+              src="aryandixit.jpg"
               alt="Aryan Dixit"
               width="832"
               height="1040"
@@ -609,51 +886,74 @@
             />
             <figcaption>
               Portrait from the
-              <a href="https://sclusd.org" target="_blank" rel="noopener noreferrer">Students' Civil Liberties Union</a>
               executive team page
             </figcaption>
           </figure>
         </div>
-        <svg class="curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <svg class="curve reveal" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 25C230 86 415 105 660 78c250-28 457-77 780-29v71H0Z" fill="#f2cf19" />
+          <path d="M0 25C230 86 415 105 660 78c250-28 457-77 780-29" fill="none" stroke="#1c3440" stroke-opacity=".14" stroke-width="2" />
+          <path class="vine" d="M0 94C240 46 460 102 700 68c240-34 490 23 740-20" />
+          <use class="bloom" href="#jasmine-bloom" x="155" y="52" width="42" height="42" />
+          <use class="bloom" href="#jasmine-bloom" x="680" y="47" width="42" height="42" />
+          <use class="bloom" href="#jasmine-bloom" x="1180" y="28" width="42" height="42" />
+        </svg>
+      </section>
+
+      <section class="opportunities" id="opportunities" aria-labelledby="opportunities-title">
+        <svg class="shirt-print" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="shirt-pattern" width="160" height="140" patternUnits="userSpaceOnUse">
+              <path d="M-8 128c28-30 52-31 81-9 24 18 45 14 82-8" fill="none" stroke="#58744f" stroke-width="2" />
+              <use href="#jasmine-bloom" x="11" y="15" width="43" height="43" />
+              <use href="#jasmine-bloom" x="92" y="75" width="37" height="37" />
+            </pattern>
+          </defs>
+          <rect width="1440" height="500" fill="url(#shirt-pattern)" />
+        </svg>
+        <div class="wrap opportunities-grid reveal">
+          <div>
+            <p class="section-label">The next chapter</p>
+            <h2 id="opportunities-title">A student, open to what comes next.</h2>
+            <p class="opportunities-copy">
+              I'm completing a dual degree at UC San Diego, with an expected 2027
+              graduation. I'm open to research, public policy, civic technology, and
+              community-organizing opportunities where I can learn and contribute.
+            </p>
+          </div>
+          <a class="button" href="#contact">Let's talk <span aria-hidden="true">→</span></a>
+        </div>
+        <svg class="curve reveal" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 25C230 86 415 105 660 78c250-28 457-77 780-29v71H0Z" fill="#fcfcf8" />
+          <path d="M0 25C230 86 415 105 660 78c250-28 457-77 780-29" fill="none" stroke="#f2cf19" stroke-width="3" />
+          <path class="vine" d="M0 94C240 46 460 102 700 68c240-34 490 23 740-20" />
+          <use class="bloom" href="#jasmine-bloom" x="155" y="52" width="42" height="42" />
+          <use class="bloom" href="#jasmine-bloom" x="680" y="47" width="42" height="42" />
+          <use class="bloom" href="#jasmine-bloom" x="1180" y="28" width="42" height="42" />
         </svg>
       </section>
 
       <section class="story" id="story" aria-labelledby="story-title">
         <div class="wrap story-grid">
-          <div>
+          <div class="reveal">
             <p class="section-label">A few chapters</p>
-            <h2 id="story-title">The work has always been about people.</h2>
+            <h2 id="story-title">How I got here.</h2>
             <div class="story-copy">
               <p>
-                I grew up drawn to questions of fairness and how communities can shape
-                the rules that affect them. That curiosity took me from early work in
-                free speech and menstrual equity to student organizing at UC San Diego.
+                I started organizing early, working on issues from free speech to
+                menstrual equity. Those experiences taught me that lasting change
+                comes from listening closely, building coalitions, and staying with
+                the work after the headlines move on.
               </p>
               <p>
-                In 2024, I helped co-found the Students' Civil Liberties Union. We built
-                a place for students to turn concern into sustained, practical work:
-                listening, organizing, and bringing community demands to decision-makers.
+                At UC San Diego, that instinct grew into research and public service.
+                In 2024, I helped co-found the Students' Civil Liberties Union to give
+                students a way to turn shared concerns into sustained local advocacy.
               </p>
             </div>
-
-            <ol class="timeline" aria-label="Highlights">
-              <li>
-                <time datetime="2018">2018–25</time>
-                <p><strong>RutuChakra India</strong> — supported finance and chapter operations for a menstrual-equity nonprofit.</p>
-              </li>
-              <li>
-                <time datetime="2023">2023–now</time>
-                <p><strong>UC San Diego</strong> — studying international studies–economics and cognitive science.</p>
-              </li>
-              <li>
-                <time datetime="2024">2024–now</time>
-                <p><strong>Students' Civil Liberties Union</strong> — co-founded a student-led civil liberties organization in San Diego.</p>
-              </li>
-            </ol>
           </div>
 
-          <figure class="rally">
+          <figure class="rally reveal">
             <img
               src="https://ucsdguardian.org/wp-content/uploads/2026/03/Thomas-Murphy-SCLU-at-Geisel-16-1200x800.jpg"
               alt="Aryan addresses students at a UC San Diego rally organized by the Students' Civil Liberties Union"
@@ -672,46 +972,174 @@
             </figcaption>
           </figure>
         </div>
-        <svg class="curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <svg class="curve reveal" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 52c250-48 434-45 694 5 257 51 482 53 746 4v59H0Z" fill="#eaf4f8" />
+          <path d="M0 52c250-48 434-45 694 5 257 51 482 53 746 4" fill="none" stroke="#f2cf19" stroke-width="3" />
+          <path class="vine" d="M0 94C240 46 460 102 700 68c240-34 490 23 740-20" />
+          <use class="bloom" href="#jasmine-bloom" x="155" y="52" width="42" height="42" />
+          <use class="bloom" href="#jasmine-bloom" x="680" y="47" width="42" height="42" />
+          <use class="bloom" href="#jasmine-bloom" x="1180" y="28" width="42" height="42" />
         </svg>
       </section>
 
-      <section class="now" id="now" aria-labelledby="now-title">
+      <section class="experience" id="experience" aria-labelledby="experience-title">
         <div class="wrap">
-          <div class="now-intro">
-            <div>
-              <p class="section-label">Today</p>
-              <h2 id="now-title">What I'm doing now.</h2>
-            </div>
+          <div class="section-intro reveal">
+            <p class="section-label">The path so far</p>
+            <h2 id="experience-title">Experience, in order.</h2>
             <p>
-              I bring research, public service, and organizing together—while finishing
-              my studies at UC San Diego.
+              Each role added a different tool: financial stewardship, empirical
+              research, coalition organizing, and public oversight.
             </p>
           </div>
 
-          <div class="now-grid">
-            <article class="now-item">
-              <h3>Public accountability</h3>
-              <p>
-                I serve on San Diego's Commission on Police Practices, reviewing
-                complaints and contributing to independent oversight of the police
-                department.
-              </p>
+          <ol class="experience-list">
+            <li class="reveal">
+              <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
+              <time datetime="2018">2018–2025</time>
+              <div>
+                <h3>RutuChakra India</h3>
+                <p class="role">Director of Finance</p>
+                <p class="detail">Helped manage finances and fundraising as the menstrual-equity nonprofit grew to more than 20 chapters.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
+              <time datetime="2022-08">Aug–Nov 2022</time>
+              <div>
+                <h3>Centre for Civil Society</h3>
+                <p class="role">Research Intern, Science &amp; Technology</p>
+                <p class="detail">Compared innovation ecosystems at 18 universities using more than 75 indicators.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
+              <time datetime="2023">2023–2027</time>
+              <div>
+                <h3>University of California, San Diego</h3>
+                <p class="role">Undergraduate student</p>
+                <p class="detail">B.A. in International Studies–Economics, focused on East Asia, and B.S. in Cognitive Science, specializing in Neural Computation and Machine Learning.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
+              <time datetime="2024-05">May 2024–now</time>
+              <div>
+                <h3>Students' Civil Liberties Union</h3>
+                <p class="role">Co-founder &amp; Board President</p>
+                <p class="detail">Built a youth-led advocacy organization working on sanctuary protections, disability justice, and surveillance policy across San Diego.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
+              <time datetime="2024-11">Nov 2024–Jun 2026</time>
+              <div>
+                <h3>Associated Students, UC San Diego</h3>
+                <p class="role">Associate Vice President &amp; Director of External Affairs</p>
+                <p class="detail">Administered more than $80,000 in community initiatives and helped establish UC San Diego's Disability Resource Hub.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
+              <time datetime="2025-04">Apr–Sep 2025</time>
+              <div>
+                <h3>Research and AI policy</h3>
+                <p class="role">Applied Economics Research Laboratory · PauseAI US</p>
+                <p class="detail">Worked with demographic data and geolocation, supported AI-policy advocacy, and built outreach databases for re-entry work at Witness to Mass Incarceration New York.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
+              <time datetime="2026-06">Jun–Aug 2026</time>
+              <div>
+                <h3>Teamsters Local 542</h3>
+                <p class="role">Labor Summer Fellow</p>
+                <p class="detail">Supported labor research, organizing campaigns, and collective bargaining work across San Diego and Imperial Counties.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
+              <time datetime="2026-08">Aug 2026–now</time>
+              <div>
+                <h3>City of San Diego</h3>
+                <p class="role">Commissioner on Police Practices</p>
+                <p class="detail">Reviewing complaints and contributing to independent oversight and policy discussions.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <svg class="curve reveal" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 38c255 57 467 69 704 35 267-39 458-70 736-18v65H0Z" fill="#fcfcf8" />
+          <path d="M0 38c255 57 467 69 704 35 267-39 458-70 736-18" fill="none" stroke="#f2cf19" stroke-width="3" />
+          <path class="vine" d="M0 94C240 46 460 102 700 68c240-34 490 23 740-20" />
+          <use class="bloom" href="#jasmine-bloom" x="155" y="52" width="42" height="42" />
+          <use class="bloom" href="#jasmine-bloom" x="680" y="47" width="42" height="42" />
+          <use class="bloom" href="#jasmine-bloom" x="1180" y="28" width="42" height="42" />
+        </svg>
+      </section>
+
+      <section class="skills" id="skills" aria-labelledby="skills-title">
+        <div class="wrap">
+          <div class="section-intro reveal">
+            <p class="section-label">What I bring</p>
+            <h2 id="skills-title">A mix of people, policy, and data.</h2>
+            <p>
+              I like translating between disciplines—using research to clarify a
+              problem, then working with people to move a solution forward.
+            </p>
+          </div>
+          <div class="skills-grid">
+            <article class="skill-group reveal">
+              <h3>Organizing &amp; coalition-building</h3>
+              <p>Campaign planning, community outreach, stakeholder mapping, facilitation, and event coordination.</p>
             </article>
-            <article class="now-item">
-              <h3>Student advocacy and study</h3>
-              <p>
-                As a co-founder and board president of SCLU, I work on civil liberties
-                and student-led campaigns. At UC San Diego, I study international
-                studies–economics and neural computation.
-              </p>
-              <a href="https://sclusd.org" target="_blank" rel="noopener noreferrer">Students' Civil Liberties Union ↗</a>
+            <article class="skill-group reveal">
+              <h3>Policy &amp; public service</h3>
+              <p>Legislative research, municipal policy, police oversight, labor issues, and political economy.</p>
+            </article>
+            <article class="skill-group reveal">
+              <h3>Research &amp; data</h3>
+              <p>Data cleaning, web scraping, geolocation, dataset design, source tracking, and quality checks.</p>
+            </article>
+            <article class="skill-group reveal">
+              <h3>Tools &amp; methods</h3>
+              <p>Python, R, Stata, Java, C#, Git, quantitative analysis, and machine learning.</p>
             </article>
           </div>
         </div>
-        <svg class="curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <svg class="curve reveal" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 38c255 57 467 69 704 35 267-39 458-70 736-18v65H0Z" fill="#d7eaf1" />
+          <path d="M0 38c255 57 467 69 704 35 267-39 458-70 736-18" fill="none" stroke="#f2cf19" stroke-width="3" />
+          <path class="vine" d="M0 94C240 46 460 102 700 68c240-34 490 23 740-20" />
+          <use class="bloom" href="#jasmine-bloom" x="155" y="52" width="42" height="42" />
+          <use class="bloom" href="#jasmine-bloom" x="680" y="47" width="42" height="42" />
+          <use class="bloom" href="#jasmine-bloom" x="1180" y="28" width="42" height="42" />
+        </svg>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="wrap contact-grid reveal">
+          <div>
+            <p class="section-label">Make a connection</p>
+            <h2 id="contact-title">Have a good problem to work on?</h2>
+            <p>
+              I'm open to thoughtful conversations about research, public service,
+              civic technology, and organizing. For SCLU or community inquiries, email
+              the organization directly.
+            </p>
+          </div>
+          <div class="contact-links">
+            <a class="button" href="mailto:sclu.sd@proton.me?subject=Opportunity%20or%20collaboration">Email SCLU</a>
+            <a class="text-link" href="https://github.com/sudoYan" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
+          </div>
+        </div>
+        <svg class="curve reveal" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 38c255 57 467 69 704 35 267-39 458-70 736-18v65H0Z" fill="#fcfcf8" />
+          <path d="M0 38c255 57 467 69 704 35 267-39 458-70 736-18" fill="none" stroke="#f2cf19" stroke-width="3" />
+          <path class="vine" d="M0 94C240 46 460 102 700 68c240-34 490 23 740-20" />
+          <use class="bloom" href="#jasmine-bloom" x="155" y="52" width="42" height="42" />
+          <use class="bloom" href="#jasmine-bloom" x="680" y="47" width="42" height="42" />
+          <use class="bloom" href="#jasmine-bloom" x="1180" y="28" width="42" height="42" />
         </svg>
       </section>
     </main>
@@ -733,5 +1161,26 @@
         </p>
       </div>
     </footer>
+    <script>
+      if ("IntersectionObserver" in window) {
+        document.documentElement.classList.add("js");
+
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
+        );
+
+        document.querySelectorAll(".reveal").forEach((element) => {
+          revealObserver.observe(element);
+        });
+      }
+    </script>
   </body>
 </html>
