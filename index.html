@@ -142,7 +142,7 @@
         position: fixed;
         z-index: 5;
         top: 50%;
-        left: max(12px, calc((100vw - var(--content)) / 2 - 68px));
+        right: max(12px, calc((100vw - var(--content)) / 2 - 68px));
         display: flex;
         flex-direction: column;
         gap: 26px;
@@ -154,7 +154,7 @@
         z-index: -1;
         top: 6px;
         bottom: 6px;
-        left: 11px;
+        right: 11px;
         width: 2px;
         background: var(--leaf);
         content: "";
@@ -184,7 +184,7 @@
       .journey-thread a::after {
         position: absolute;
         top: 50%;
-        left: 32px;
+        right: 32px;
         padding: 3px 7px;
         background: var(--ink);
         color: var(--paper);
@@ -193,7 +193,7 @@
         line-height: 1.4;
         opacity: 0;
         pointer-events: none;
-        transform: translateY(-50%) translateX(-3px);
+        transform: translateY(-50%) translateX(3px);
         transition: opacity 140ms ease, transform 140ms ease;
         white-space: nowrap;
       }
@@ -334,9 +334,10 @@
         position: relative;
         z-index: 1;
         width: 100%;
-        aspect-ratio: 4 / 5;
+        height: auto;
+        aspect-ratio: 1;
         object-fit: cover;
-        object-position: center 32%;
+        object-position: center;
         background: var(--blue-deep);
       }
 
@@ -357,6 +358,7 @@
         display: block;
         width: 100%;
         height: clamp(50px, 8vw, 104px);
+        overflow: visible;
       }
 
       .curve .vine {
@@ -373,7 +375,6 @@
 
       .opportunities {
         position: relative;
-        overflow: hidden;
         padding: 82px 0 126px;
         background: var(--yellow);
       }
@@ -481,9 +482,10 @@
         position: relative;
         z-index: 1;
         width: 100%;
+        height: auto;
         aspect-ratio: 4 / 5;
         object-fit: cover;
-        object-position: center;
+        object-position: 25% center;
       }
 
       .experience {
@@ -505,6 +507,50 @@
         max-width: 630px;
         margin-bottom: 0;
         color: var(--muted);
+      }
+
+      .overlap-summary {
+        margin-bottom: 40px;
+        padding: 24px;
+        border-left: 4px solid var(--leaf);
+        background: var(--paper);
+      }
+
+      .overlap-summary > .section-label {
+        margin-bottom: 8px;
+      }
+
+      .overlap-summary h3 {
+        margin-bottom: 18px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.4rem;
+        font-weight: 400;
+      }
+
+      .overlap-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .overlap-period {
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        background: var(--petal);
+      }
+
+      .overlap-period time {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--muted);
+        font-size: 0.8rem;
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .overlap-period p {
+        margin: 0;
+        font-size: 0.9rem;
       }
 
       .experience-list {
@@ -562,6 +608,31 @@
         font-size: clamp(1.35rem, 2.4vw, 1.75rem);
         font-weight: 400;
         line-height: 1.2;
+      }
+
+      .experience-list h3 a {
+        text-decoration: none;
+        transition: color 160ms ease;
+      }
+
+      .experience-list h3 a::after {
+        color: var(--muted);
+        content: " ↗";
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 0.62em;
+        vertical-align: 0.2em;
+      }
+
+      .experience-list h3 a:hover,
+      .experience-list h3 a:focus-visible {
+        color: var(--leaf);
+        text-decoration: underline;
+        text-decoration-color: var(--yellow);
+      }
+
+      .experience-list h3 a:hover::after,
+      .experience-list h3 a:focus-visible::after {
+        color: var(--leaf);
       }
 
       .experience-list .role {
@@ -821,6 +892,10 @@
           padding-bottom: 28px;
         }
 
+        .overlap-grid {
+          grid-template-columns: 1fr;
+        }
+
         .skills-grid {
           grid-template-columns: 1fr;
           gap: 0;
@@ -879,6 +954,68 @@
         <circle cx="32" cy="32" r="5" fill="#f2cf19" stroke="#58744f" stroke-width="1.2" />
         <path d="M38 43c9-4 16 1 21 9-9 4-16 0-21-9Zm-4 5c-8-4-15 0-20 8 9 4 16 0 20-8Z" fill="#58744f" />
       </symbol>
+      <symbol id="daisy-bloom" viewBox="0 0 64 64">
+        <g fill="#fffef8" stroke="#58744f" stroke-width="1.2">
+          <ellipse cx="32" cy="17" rx="6" ry="13" />
+          <ellipse cx="32" cy="17" rx="6" ry="13" transform="rotate(45 32 32)" />
+          <ellipse cx="32" cy="17" rx="6" ry="13" transform="rotate(90 32 32)" />
+          <ellipse cx="32" cy="17" rx="6" ry="13" transform="rotate(135 32 32)" />
+          <ellipse cx="32" cy="17" rx="6" ry="13" transform="rotate(180 32 32)" />
+          <ellipse cx="32" cy="17" rx="6" ry="13" transform="rotate(225 32 32)" />
+          <ellipse cx="32" cy="17" rx="6" ry="13" transform="rotate(270 32 32)" />
+          <ellipse cx="32" cy="17" rx="6" ry="13" transform="rotate(315 32 32)" />
+        </g>
+        <circle cx="32" cy="32" r="7" fill="#f2cf19" stroke="#58744f" stroke-width="1.2" />
+        <path d="M35 42c8-4 15 0 19 7-8 4-14 1-19-7Zm-4 4c-7-3-13 1-17 8 7 3 13 0 17-8Z" fill="#58744f" />
+      </symbol>
+      <symbol id="cosmos-bloom" viewBox="0 0 64 64">
+        <g fill="#d9c6e8" stroke="#58744f" stroke-width="1.2">
+          <ellipse cx="32" cy="17" rx="7" ry="13" />
+          <ellipse cx="32" cy="17" rx="7" ry="13" transform="rotate(45 32 32)" />
+          <ellipse cx="32" cy="17" rx="7" ry="13" transform="rotate(90 32 32)" />
+          <ellipse cx="32" cy="17" rx="7" ry="13" transform="rotate(135 32 32)" />
+          <ellipse cx="32" cy="17" rx="7" ry="13" transform="rotate(180 32 32)" />
+          <ellipse cx="32" cy="17" rx="7" ry="13" transform="rotate(225 32 32)" />
+          <ellipse cx="32" cy="17" rx="7" ry="13" transform="rotate(270 32 32)" />
+          <ellipse cx="32" cy="17" rx="7" ry="13" transform="rotate(315 32 32)" />
+        </g>
+        <circle cx="32" cy="32" r="6" fill="#f2cf19" stroke="#58744f" stroke-width="1.2" />
+        <path d="M36 43c8-4 14 0 19 7-8 4-15 1-19-7Zm-4 5c-7-4-14 0-18 7 8 3 14 0 18-7Z" fill="#58744f" />
+      </symbol>
+      <symbol id="sunflower-bloom" viewBox="0 0 64 64">
+        <g fill="#f2cf19" stroke="#58744f" stroke-width="1">
+          <ellipse cx="32" cy="15" rx="4" ry="11" />
+          <ellipse cx="32" cy="15" rx="4" ry="11" transform="rotate(30 32 32)" />
+          <ellipse cx="32" cy="15" rx="4" ry="11" transform="rotate(60 32 32)" />
+          <ellipse cx="32" cy="15" rx="4" ry="11" transform="rotate(90 32 32)" />
+          <ellipse cx="32" cy="15" rx="4" ry="11" transform="rotate(120 32 32)" />
+          <ellipse cx="32" cy="15" rx="4" ry="11" transform="rotate(150 32 32)" />
+          <ellipse cx="32" cy="15" rx="4" ry="11" transform="rotate(180 32 32)" />
+          <ellipse cx="32" cy="15" rx="4" ry="11" transform="rotate(210 32 32)" />
+          <ellipse cx="32" cy="15" rx="4" ry="11" transform="rotate(240 32 32)" />
+          <ellipse cx="32" cy="15" rx="4" ry="11" transform="rotate(270 32 32)" />
+          <ellipse cx="32" cy="15" rx="4" ry="11" transform="rotate(300 32 32)" />
+          <ellipse cx="32" cy="15" rx="4" ry="11" transform="rotate(330 32 32)" />
+        </g>
+        <circle cx="32" cy="32" r="8" fill="#66452f" stroke="#1c3440" stroke-width="1.2" />
+        <circle cx="29" cy="30" r="1" fill="#f2cf19" />
+        <circle cx="35" cy="31" r="1" fill="#f2cf19" />
+        <circle cx="32" cy="36" r="1" fill="#f2cf19" />
+        <path d="M37 43c8-4 14 0 19 7-8 4-15 1-19-7Zm-4 5c-7-4-14 0-18 7 8 3 14 0 18-7Z" fill="#58744f" />
+      </symbol>
+      <symbol id="tulip-bloom" viewBox="0 0 64 64">
+        <path d="M31 46c-7-3-11-8-12-17 5 1 9 4 12 9 2-9 6-14 12-17 1 12-1 20-8 25" fill="#e88f9b" stroke="#58744f" stroke-width="1.4" />
+        <path d="M31 46c-6-7-7-15-3-24 4 6 6 12 4 18 5-7 10-10 17-10-4 11-10 16-18 16Z" fill="#f2b0ad" stroke="#58744f" stroke-width="1.4" />
+        <path d="M31 45c-8-4-12-11-12-20 6 3 10 8 12 15 1-9 5-15 12-19 1 13-3 21-12 24Z" fill="#e88f9b" stroke="#58744f" stroke-width="1.4" />
+        <path d="M31 44c-1 7-1 12 0 17M31 51c-7-5-13-4-19 0 6 6 12 7 19 0Zm1 3c5-7 12-8 19-5-4 8-10 10-19 5Z" fill="#58744f" stroke="#58744f" stroke-linejoin="round" stroke-width="1.2" />
+      </symbol>
+      <symbol id="poppy-bloom" viewBox="0 0 64 64">
+        <g fill="#e77d69" stroke="#58744f" stroke-width="1.2">
+          <path d="M32 31C20 29 18 21 23 14c5-7 13-2 12 7 4-10 13-11 17-4 4 8-2 14-13 16 11 2 14 10 8 16-7 6-14 1-16-9-2 10-10 14-16 8-6-7-1-14 9-17-10 1-15-6-11-13 4-7 13-6 19 3Z" />
+        </g>
+        <circle cx="32" cy="32" r="6" fill="#26353b" stroke="#f2cf19" stroke-width="2" />
+        <path d="M35 40c8-3 14 1 18 8-8 3-14 0-18-8Zm-4 4c-7-3-13 1-17 7 7 3 13 0 17-7Z" fill="#58744f" />
+      </symbol>
     </svg>
 
     <header class="site-header">
@@ -908,11 +1045,11 @@
     </header>
 
     <nav class="journey-thread" aria-label="Page chapters">
-      <a href="#opportunities" data-label="Opportunities" aria-label="Jump to opportunities"><svg aria-hidden="true"><use href="#jasmine-bloom" /></svg></a>
-      <a href="#experience" data-label="Experience" aria-label="Jump to experience"><svg aria-hidden="true"><use href="#jasmine-bloom" /></svg></a>
-      <a href="#works" data-label="Works" aria-label="Jump to works"><svg aria-hidden="true"><use href="#jasmine-bloom" /></svg></a>
-      <a href="#skills" data-label="Skills" aria-label="Jump to skills"><svg aria-hidden="true"><use href="#jasmine-bloom" /></svg></a>
-      <a href="#contact" data-label="Contact" aria-label="Jump to contact"><svg aria-hidden="true"><use href="#jasmine-bloom" /></svg></a>
+      <a href="#opportunities" data-label="Opportunities" aria-label="Jump to opportunities"><svg aria-hidden="true"><use href="#daisy-bloom" /></svg></a>
+      <a href="#experience" data-label="Experience" aria-label="Jump to experience"><svg aria-hidden="true"><use href="#cosmos-bloom" /></svg></a>
+      <a href="#works" data-label="Works" aria-label="Jump to works"><svg aria-hidden="true"><use href="#sunflower-bloom" /></svg></a>
+      <a href="#skills" data-label="Skills" aria-label="Jump to skills"><svg aria-hidden="true"><use href="#tulip-bloom" /></svg></a>
+      <a href="#contact" data-label="Contact" aria-label="Jump to contact"><svg aria-hidden="true"><use href="#poppy-bloom" /></svg></a>
     </nav>
 
     <main>
@@ -934,8 +1071,8 @@
             <img
               src="aryandixit.jpg"
               alt="Aryan Dixit"
-              width="832"
-              height="1040"
+              width="1500"
+              height="1500"
               fetchpriority="high"
             />
             <figcaption>
@@ -948,9 +1085,9 @@
           <path d="M0 25C230 86 415 105 660 78c250-28 457-77 780-29v71H0Z" fill="#f2cf19" />
           <path d="M0 25C230 86 415 105 660 78c250-28 457-77 780-29" fill="none" stroke="#1c3440" stroke-opacity=".14" stroke-width="2" />
           <path class="vine" d="M0 94C240 46 460 102 700 68c240-34 490 23 740-20" />
-          <use class="bloom" href="#jasmine-bloom" x="155" y="52" width="42" height="42" />
-          <use class="bloom" href="#jasmine-bloom" x="680" y="47" width="42" height="42" />
-          <use class="bloom" href="#jasmine-bloom" x="1180" y="28" width="42" height="42" />
+          <use class="bloom" href="#daisy-bloom" x="155" y="52" width="42" height="42" />
+          <use class="bloom" href="#sunflower-bloom" x="680" y="47" width="42" height="42" />
+          <use class="bloom" href="#tulip-bloom" x="1180" y="28" width="42" height="42" />
         </svg>
       </section>
 
@@ -959,8 +1096,8 @@
           <defs>
             <pattern id="shirt-pattern" width="160" height="140" patternUnits="userSpaceOnUse">
               <path d="M-8 128c28-30 52-31 81-9 24 18 45 14 82-8" fill="none" stroke="#58744f" stroke-width="2" />
-              <use href="#jasmine-bloom" x="11" y="15" width="43" height="43" />
-              <use href="#jasmine-bloom" x="92" y="75" width="37" height="37" />
+              <use href="#cosmos-bloom" x="11" y="15" width="43" height="43" />
+              <use href="#poppy-bloom" x="92" y="75" width="37" height="37" />
             </pattern>
           </defs>
           <rect width="1440" height="500" fill="url(#shirt-pattern)" />
@@ -981,9 +1118,9 @@
           <path d="M0 25C230 86 415 105 660 78c250-28 457-77 780-29v71H0Z" fill="#fcfcf8" />
           <path d="M0 25C230 86 415 105 660 78c250-28 457-77 780-29" fill="none" stroke="#f2cf19" stroke-width="3" />
           <path class="vine" d="M0 94C240 46 460 102 700 68c240-34 490 23 740-20" />
-          <use class="bloom" href="#jasmine-bloom" x="155" y="52" width="42" height="42" />
-          <use class="bloom" href="#jasmine-bloom" x="680" y="47" width="42" height="42" />
-          <use class="bloom" href="#jasmine-bloom" x="1180" y="28" width="42" height="42" />
+          <use class="bloom" href="#cosmos-bloom" x="155" y="87" width="42" height="42" />
+          <use class="bloom" href="#poppy-bloom" x="680" y="82" width="42" height="42" />
+          <use class="bloom" href="#daisy-bloom" x="1180" y="77" width="42" height="42" />
         </svg>
       </section>
 
@@ -1037,9 +1174,9 @@
           <path d="M0 52c250-48 434-45 694 5 257 51 482 53 746 4v59H0Z" fill="#eaf4f8" />
           <path d="M0 52c250-48 434-45 694 5 257 51 482 53 746 4" fill="none" stroke="#f2cf19" stroke-width="3" />
           <path class="vine" d="M0 94C240 46 460 102 700 68c240-34 490 23 740-20" />
-          <use class="bloom" href="#jasmine-bloom" x="155" y="52" width="42" height="42" />
-          <use class="bloom" href="#jasmine-bloom" x="680" y="47" width="42" height="42" />
-          <use class="bloom" href="#jasmine-bloom" x="1180" y="28" width="42" height="42" />
+          <use class="bloom" href="#sunflower-bloom" x="155" y="52" width="42" height="42" />
+          <use class="bloom" href="#tulip-bloom" x="680" y="47" width="42" height="42" />
+          <use class="bloom" href="#poppy-bloom" x="1180" y="28" width="42" height="42" />
         </svg>
       </section>
 
@@ -1050,102 +1187,125 @@
             <h2 id="experience-title">Experience</h2>
           </div>
 
+          <aside class="overlap-summary reveal" aria-labelledby="overlap-title">
+            <p class="section-label">Parallel tracks</p>
+            <h3 id="overlap-title">Some roles happened at the same time.</h3>
+            <div class="overlap-grid">
+              <div class="overlap-period">
+                <time datetime="2022-08">Aug–Nov 2022</time>
+                <p>Centre for Civil Society alongside RutuChakra India.</p>
+              </div>
+              <div class="overlap-period">
+                <time datetime="2024-11">Nov 2024–Jun 2026</time>
+                <p>UC San Diego studies, SCLU leadership, and AS UCSD Office of EDI.</p>
+              </div>
+              <div class="overlap-period">
+                <time datetime="2025-04">Apr–Sep 2025</time>
+                <p>Applied Economics (Apr–Jun), Witness (May–Aug), and PauseAI US (Jun–Sep).</p>
+              </div>
+              <div class="overlap-period">
+                <time datetime="2026-08">Aug–Dec 2026</time>
+                <p>Teamsters and the City Commission overlapped in August; The Justice Workshop followed from October.</p>
+              </div>
+            </div>
+          </aside>
+
           <ol class="experience-list">
             <li class="reveal">
-              <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
+              <svg class="timeline-flower" aria-hidden="true"><use href="#daisy-bloom" /></svg>
               <time datetime="2018-01">Jan 2018–May 2025</time>
               <div>
-                <h3>RutuChakra India</h3>
+                <h3><a href="https://www.rutuchakra.com">RutuChakra India</a></h3>
                 <p class="role">Director of Finance</p>
                 <p class="detail">Helped manage finances and fundraising as the menstrual-equity nonprofit grew to more than 20 chapters.</p>
               </div>
             </li>
             <li class="reveal">
-              <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
+              <svg class="timeline-flower" aria-hidden="true"><use href="#cosmos-bloom" /></svg>
               <time datetime="2022-08">Aug–Nov 2022</time>
               <div>
-                <h3>Centre for Civil Society</h3>
+                <h3><a href="https://ccs.in">Centre for Civil Society</a></h3>
                 <p class="role">Research Intern, Science and Technology Vertical</p>
                 <p class="detail">Compared innovation ecosystems at 18 universities using more than 75 indicators.</p>
               </div>
             </li>
             <li class="reveal">
-              <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
+              <svg class="timeline-flower" aria-hidden="true"><use href="#sunflower-bloom" /></svg>
               <time datetime="2023-07">Jul 2023–Jun 2027</time>
               <div>
-                <h3>University of California, San Diego</h3>
+                <h3><a href="https://ucsd.edu">University of California, San Diego</a></h3>
                 <p class="role">Undergraduate student</p>
                 <p class="detail">B.A. in International Studies–Economics, focused on East Asia, and B.S. in Cognitive Science, specializing in Neural Computation and Machine Learning. GPA: 3.94 (Honors).</p>
               </div>
             </li>
             <li class="reveal">
-              <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
+              <svg class="timeline-flower" aria-hidden="true"><use href="#tulip-bloom" /></svg>
               <time datetime="2024-05">May 2024–Present</time>
               <div>
-                <h3>Students' Civil Liberties Union</h3>
+                <h3><a href="https://sclusd.org">Students' Civil Liberties Union</a></h3>
                 <p class="role">Executive Director &amp; Co-Founder</p>
                 <p class="detail">Co-founded and lead a youth advocacy organization. Organized students across six campuses on sanctuary protections, disability justice, and surveillance policy, including work to pass the CLEAR Ordinance and shut down San Diego's Flock ALPR contract.</p>
               </div>
             </li>
             <li class="reveal">
-              <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
+              <svg class="timeline-flower" aria-hidden="true"><use href="#poppy-bloom" /></svg>
               <time datetime="2024-11">Nov 2024–Jun 2026</time>
               <div>
-                <h3>AS UCSD Office of Equity, Diversity and Inclusion</h3>
+                <h3><a href="https://as.ucsd.edu/about/index.html">AS UCSD Office of Equity, Diversity and Inclusion</a></h3>
                 <p class="role">Associate Vice President &amp; Director of External Affairs</p>
                 <p class="detail">Managed more than $80,000 in community initiatives, helped establish UC San Diego's Disability Resource Hub, and coordinated external relations with student government and campus groups.</p>
               </div>
             </li>
             <li class="reveal">
-              <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
+              <svg class="timeline-flower" aria-hidden="true"><use href="#daisy-bloom" /></svg>
               <time datetime="2025-04">Apr–Jun 2025</time>
               <div>
-                <h3>Applied Economics Research Laboratory, UC San Diego</h3>
+                <h3><a href="https://economics.ucsd.edu">Applied Economics Research Laboratory, UC San Diego</a></h3>
                 <p class="role">Research Intern</p>
                 <p class="detail">Cleaned and analyzed demographic data for research on African social mobility, and developed tools to automate data collection and geolocation.</p>
               </div>
             </li>
             <li class="reveal">
-              <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
+              <svg class="timeline-flower" aria-hidden="true"><use href="#cosmos-bloom" /></svg>
               <time datetime="2025-05">May–Aug 2025</time>
               <div>
-                <h3>Witness to Mass Incarceration New York</h3>
+                <h3><a href="https://www.witnesstomassincarceration.org">Witness to Mass Incarceration New York</a></h3>
                 <p class="role">Community Engagement Intern</p>
                 <p class="detail">Supported community outreach and event planning with research and data tools for an organization focused on re-entry and prison-system reform.</p>
               </div>
             </li>
             <li class="reveal">
-              <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
+              <svg class="timeline-flower" aria-hidden="true"><use href="#sunflower-bloom" /></svg>
               <time datetime="2025-06">Jun–Sep 2025</time>
               <div>
-                <h3>PauseAI US</h3>
+                <h3><a href="https://pauseai.info">PauseAI US</a></h3>
                 <p class="role">Regional Coordinator, Bay Area</p>
                 <p class="detail">Researched communities and policy proposals, coordinated stakeholder events and presentations, and created campaign workflows.</p>
               </div>
             </li>
             <li class="reveal">
-              <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
+              <svg class="timeline-flower" aria-hidden="true"><use href="#tulip-bloom" /></svg>
               <time datetime="2026-06">Jun–Aug 2026</time>
               <div>
-                <h3>Teamsters Local 542</h3>
+                <h3><a href="https://www.teamsters542.org">Teamsters Local 542</a></h3>
                 <p class="role">Labor Summer Fellow</p>
                 <p class="detail">Supported labor research, organizing campaigns, and collective bargaining work across San Diego and Imperial Counties.</p>
               </div>
             </li>
             <li class="reveal">
-              <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
+              <svg class="timeline-flower" aria-hidden="true"><use href="#poppy-bloom" /></svg>
               <time datetime="2026-08">Aug 2026–Present</time>
               <div>
-                <h3>City of San Diego</h3>
+                <h3><a href="https://www.sandiego.gov">City of San Diego</a></h3>
                 <p class="role">Commissioner on Police Practices</p>
                 <p class="detail">Reviewing complaints and contributing to independent oversight and policy discussions.</p>
               </div>
             </li>
             <li class="reveal">
-              <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
+              <svg class="timeline-flower" aria-hidden="true"><use href="#daisy-bloom" /></svg>
               <time datetime="2026-10">Oct–Dec 2026</time>
               <div>
-                <h3>The Justice Workshop</h3>
+                <h3><a href="https://thejusticeworkshop.org">The Justice Workshop</a></h3>
                 <p class="role">Deputy Organizer</p>
                 <p class="detail">Organizing civic engagement events and voter outreach for California ballot measures and San Diego's Choice Voting campaign.</p>
               </div>
@@ -1156,9 +1316,9 @@
           <path d="M0 38c255 57 467 69 704 35 267-39 458-70 736-18v65H0Z" fill="#fcfcf8" />
           <path d="M0 38c255 57 467 69 704 35 267-39 458-70 736-18" fill="none" stroke="#f2cf19" stroke-width="3" />
           <path class="vine" d="M0 94C240 46 460 102 700 68c240-34 490 23 740-20" />
-          <use class="bloom" href="#jasmine-bloom" x="155" y="52" width="42" height="42" />
-          <use class="bloom" href="#jasmine-bloom" x="680" y="47" width="42" height="42" />
-          <use class="bloom" href="#jasmine-bloom" x="1180" y="28" width="42" height="42" />
+          <use class="bloom" href="#poppy-bloom" x="155" y="52" width="42" height="42" />
+          <use class="bloom" href="#daisy-bloom" x="680" y="47" width="42" height="42" />
+          <use class="bloom" href="#cosmos-bloom" x="1180" y="28" width="42" height="42" />
         </svg>
       </section>
 
@@ -1202,9 +1362,9 @@
           <path d="M0 38c255 57 467 69 704 35 267-39 458-70 736-18v65H0Z" fill="#fcfcf8" />
           <path d="M0 38c255 57 467 69 704 35 267-39 458-70 736-18" fill="none" stroke="#f2cf19" stroke-width="3" />
           <path class="vine" d="M0 94C240 46 460 102 700 68c240-34 490 23 740-20" />
-          <use class="bloom" href="#jasmine-bloom" x="155" y="52" width="42" height="42" />
-          <use class="bloom" href="#jasmine-bloom" x="680" y="47" width="42" height="42" />
-          <use class="bloom" href="#jasmine-bloom" x="1180" y="28" width="42" height="42" />
+          <use class="bloom" href="#tulip-bloom" x="155" y="52" width="42" height="42" />
+          <use class="bloom" href="#cosmos-bloom" x="680" y="47" width="42" height="42" />
+          <use class="bloom" href="#sunflower-bloom" x="1180" y="28" width="42" height="42" />
         </svg>
       </section>
 
@@ -1241,8 +1401,8 @@
           <path d="M0 38c255 57 467 69 704 35 267-39 458-70 736-18v65H0Z" fill="#d7eaf1" />
           <path d="M0 38c255 57 467 69 704 35 267-39 458-70 736-18" fill="none" stroke="#f2cf19" stroke-width="3" />
           <path class="vine" d="M0 94C240 46 460 102 700 68c240-34 490 23 740-20" />
-          <use class="bloom" href="#jasmine-bloom" x="155" y="52" width="42" height="42" />
-          <use class="bloom" href="#jasmine-bloom" x="680" y="47" width="42" height="42" />
+          <use class="bloom" href="#daisy-bloom" x="155" y="52" width="42" height="42" />
+          <use class="bloom" href="#poppy-bloom" x="680" y="47" width="42" height="42" />
           <use class="bloom" href="#jasmine-bloom" x="1180" y="28" width="42" height="42" />
         </svg>
       </section>
@@ -1268,8 +1428,8 @@
           <path d="M0 38c255 57 467 69 704 35 267-39 458-70 736-18" fill="none" stroke="#f2cf19" stroke-width="3" />
           <path class="vine" d="M0 94C240 46 460 102 700 68c240-34 490 23 740-20" />
           <use class="bloom" href="#jasmine-bloom" x="155" y="52" width="42" height="42" />
-          <use class="bloom" href="#jasmine-bloom" x="680" y="47" width="42" height="42" />
-          <use class="bloom" href="#jasmine-bloom" x="1180" y="28" width="42" height="42" />
+          <use class="bloom" href="#sunflower-bloom" x="680" y="47" width="42" height="42" />
+          <use class="bloom" href="#tulip-bloom" x="1180" y="28" width="42" height="42" />
         </svg>
       </section>
     </main>
