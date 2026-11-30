@@ -578,6 +578,52 @@
         font-size: 0.94rem;
       }
 
+      .works {
+        position: relative;
+        padding: 84px 0 136px;
+        background: var(--paper);
+      }
+
+      .works-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .work-card {
+        display: flex;
+        min-height: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+        border: 1px solid var(--line);
+        background: var(--petal);
+      }
+
+      .work-card h3 {
+        margin-bottom: 8px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.35rem;
+        font-weight: 400;
+        line-height: 1.25;
+      }
+
+      .work-card p {
+        margin-bottom: 18px;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
+      .work-card .text-link {
+        margin-top: auto;
+      }
+
+      .works-note {
+        margin: 24px 0 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
       .skills {
         position: relative;
         padding: 84px 0 136px;
@@ -747,6 +793,7 @@
         .opportunities,
         .story,
         .experience,
+        .works,
         .skills,
         .contact {
           padding: 68px 0 126px;
@@ -777,6 +824,10 @@
         .skills-grid {
           grid-template-columns: 1fr;
           gap: 0;
+        }
+
+        .works-grid {
+          grid-template-columns: 1fr;
         }
       }
 
@@ -839,6 +890,7 @@
         <nav class="nav-links" aria-label="Main navigation">
           <a href="#opportunities">Opportunities</a>
           <a href="#experience">Experience</a>
+          <a href="#works">Works</a>
           <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -847,6 +899,7 @@
           <nav class="mobile-nav-links" aria-label="Mobile navigation">
             <a href="#opportunities">Opportunities</a>
             <a href="#experience">Experience</a>
+            <a href="#works">Works</a>
             <a href="#skills">Skills</a>
             <a href="#contact">Contact</a>
           </nav>
@@ -857,6 +910,7 @@
     <nav class="journey-thread" aria-label="Page chapters">
       <a href="#opportunities" data-label="Opportunities" aria-label="Jump to opportunities"><svg aria-hidden="true"><use href="#jasmine-bloom" /></svg></a>
       <a href="#experience" data-label="Experience" aria-label="Jump to experience"><svg aria-hidden="true"><use href="#jasmine-bloom" /></svg></a>
+      <a href="#works" data-label="Works" aria-label="Jump to works"><svg aria-hidden="true"><use href="#jasmine-bloom" /></svg></a>
       <a href="#skills" data-label="Skills" aria-label="Jump to skills"><svg aria-hidden="true"><use href="#jasmine-bloom" /></svg></a>
       <a href="#contact" data-label="Contact" aria-label="Jump to contact"><svg aria-hidden="true"><use href="#jasmine-bloom" /></svg></a>
     </nav>
@@ -913,11 +967,11 @@
         </svg>
         <div class="wrap opportunities-grid reveal">
           <div>
-            <p class="section-label">The next chapter</p>
-            <h2 id="opportunities-title">A student, open to what comes next.</h2>
+            <p class="section-label">Graduating June 2027</p>
+            <h2 id="opportunities-title">Looking for my next opportunity!</h2>
             <p class="opportunities-copy">
               I'm completing a dual degree at UC San Diego, with an expected 2027
-              graduation. I'm open to research, public policy, civic technology, and
+              graduation. I'm open to research, public policy, technology, and
               community-organizing opportunities where I can learn and contribute.
             </p>
           </div>
@@ -936,26 +990,38 @@
       <section class="story" id="story" aria-labelledby="story-title">
         <div class="wrap story-grid">
           <div class="reveal">
-            <p class="section-label">A few chapters</p>
+            <p class="section-label">My Story</p>
             <h2 id="story-title">How I got here.</h2>
             <div class="story-copy">
               <p>
-                I started organizing early, working on issues from free speech to
-                menstrual equity. Those experiences taught me that lasting change
-                comes from listening closely, building coalitions, and staying with
-                the work after the headlines move on.
+                My journey as an organizer began in high school as a founding member of
+                RutuChakra India, a nonprofit working to improve menstrual equity in India.
+                We started with a small team of students and grew to more than 20 chapters across the country.
+                Tired of seeing structural inequities in my community, I pushed myself to
+                consider: What can we do differently? To answer that question, I wrote
+                The Dragon Needs Wings, a non-fiction book hoping to revitalize the fight
+                for Idealism in social movements.
               </p>
               <p>
-                At UC San Diego, that instinct grew into research and public service.
+                As I entered college at UC San Diego, I wanted to continue building community
+                and developing my skills as a researcher and an organizer. I took up Cognitive
+                Science and International Studies, and joined UCSD's student government to
+                build a more inclusive campus. As I pushed for a Disabled Students' Resource Center,
+                I knew that my work would have to be about people, power and the systems that shape our lives. 
+              </p>
+              <p>
                 In 2024, I helped co-found the Students' Civil Liberties Union to give
-                students a way to turn shared concerns into sustained local advocacy.
+                students a way to turn shared concerns into sustained local organizing. Tired of
+                the lack of youth access to decisions that affected us, we helped transform
+                the voices and ideas of hundreds of students into actual campaigns, pushing for
+                sanctuary protections, disability justice, and public oversight of surveillance.
               </p>
             </div>
           </div>
 
           <figure class="rally reveal">
             <img
-              src="https://ucsdguardian.org/wp-content/uploads/2026/03/Thomas-Murphy-SCLU-at-Geisel-16-1200x800.jpg"
+              src="speakingatarally.JPG"
               alt="Aryan addresses students at a UC San Diego rally organized by the Students' Civil Liberties Union"
               width="1200"
               height="800"
@@ -963,12 +1029,7 @@
             />
             <figcaption>
               At a student rally at Geisel Library.
-              Photo by Thomas Murphy for
-              <a
-                href="https://ucsdguardian.org/2026/03/02/students-rally-against-ucsdpds-participation-in-dhs-program/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >The UCSD Guardian</a>
+              Photo by Giovanni Bernal Ramirez
             </figcaption>
           </figure>
         </div>
@@ -985,18 +1046,14 @@
       <section class="experience" id="experience" aria-labelledby="experience-title">
         <div class="wrap">
           <div class="section-intro reveal">
-            <p class="section-label">The path so far</p>
-            <h2 id="experience-title">Experience, in order.</h2>
-            <p>
-              Each role added a different tool: financial stewardship, empirical
-              research, coalition organizing, and public oversight.
-            </p>
+            <p class="section-label">What I've been up to</p>
+            <h2 id="experience-title">Experience</h2>
           </div>
 
           <ol class="experience-list">
             <li class="reveal">
               <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
-              <time datetime="2018">2018–2025</time>
+              <time datetime="2018-01">Jan 2018–May 2025</time>
               <div>
                 <h3>RutuChakra India</h3>
                 <p class="role">Director of Finance</p>
@@ -1008,44 +1065,62 @@
               <time datetime="2022-08">Aug–Nov 2022</time>
               <div>
                 <h3>Centre for Civil Society</h3>
-                <p class="role">Research Intern, Science &amp; Technology</p>
+                <p class="role">Research Intern, Science and Technology Vertical</p>
                 <p class="detail">Compared innovation ecosystems at 18 universities using more than 75 indicators.</p>
               </div>
             </li>
             <li class="reveal">
               <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
-              <time datetime="2023">2023–2027</time>
+              <time datetime="2023-07">Jul 2023–Jun 2027</time>
               <div>
                 <h3>University of California, San Diego</h3>
                 <p class="role">Undergraduate student</p>
-                <p class="detail">B.A. in International Studies–Economics, focused on East Asia, and B.S. in Cognitive Science, specializing in Neural Computation and Machine Learning.</p>
+                <p class="detail">B.A. in International Studies–Economics, focused on East Asia, and B.S. in Cognitive Science, specializing in Neural Computation and Machine Learning. GPA: 3.94 (Honors).</p>
               </div>
             </li>
             <li class="reveal">
               <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
-              <time datetime="2024-05">May 2024–now</time>
+              <time datetime="2024-05">May 2024–Present</time>
               <div>
                 <h3>Students' Civil Liberties Union</h3>
-                <p class="role">Co-founder &amp; Board President</p>
-                <p class="detail">Built a youth-led advocacy organization working on sanctuary protections, disability justice, and surveillance policy across San Diego.</p>
+                <p class="role">Executive Director &amp; Co-Founder</p>
+                <p class="detail">Co-founded and lead a youth advocacy organization. Organized students across six campuses on sanctuary protections, disability justice, and surveillance policy, including work to pass the CLEAR Ordinance and shut down San Diego's Flock ALPR contract.</p>
               </div>
             </li>
             <li class="reveal">
               <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
               <time datetime="2024-11">Nov 2024–Jun 2026</time>
               <div>
-                <h3>Associated Students, UC San Diego</h3>
+                <h3>AS UCSD Office of Equity, Diversity and Inclusion</h3>
                 <p class="role">Associate Vice President &amp; Director of External Affairs</p>
-                <p class="detail">Administered more than $80,000 in community initiatives and helped establish UC San Diego's Disability Resource Hub.</p>
+                <p class="detail">Managed more than $80,000 in community initiatives, helped establish UC San Diego's Disability Resource Hub, and coordinated external relations with student government and campus groups.</p>
               </div>
             </li>
             <li class="reveal">
               <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
-              <time datetime="2025-04">Apr–Sep 2025</time>
+              <time datetime="2025-04">Apr–Jun 2025</time>
               <div>
-                <h3>Research and AI policy</h3>
-                <p class="role">Applied Economics Research Laboratory · PauseAI US</p>
-                <p class="detail">Worked with demographic data and geolocation, supported AI-policy advocacy, and built outreach databases for re-entry work at Witness to Mass Incarceration New York.</p>
+                <h3>Applied Economics Research Laboratory, UC San Diego</h3>
+                <p class="role">Research Intern</p>
+                <p class="detail">Cleaned and analyzed demographic data for research on African social mobility, and developed tools to automate data collection and geolocation.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
+              <time datetime="2025-05">May–Aug 2025</time>
+              <div>
+                <h3>Witness to Mass Incarceration New York</h3>
+                <p class="role">Community Engagement Intern</p>
+                <p class="detail">Supported community outreach and event planning with research and data tools for an organization focused on re-entry and prison-system reform.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
+              <time datetime="2025-06">Jun–Sep 2025</time>
+              <div>
+                <h3>PauseAI US</h3>
+                <p class="role">Regional Coordinator, Bay Area</p>
+                <p class="detail">Researched communities and policy proposals, coordinated stakeholder events and presentations, and created campaign workflows.</p>
               </div>
             </li>
             <li class="reveal">
@@ -1059,14 +1134,69 @@
             </li>
             <li class="reveal">
               <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
-              <time datetime="2026-08">Aug 2026–now</time>
+              <time datetime="2026-08">Aug 2026–Present</time>
               <div>
                 <h3>City of San Diego</h3>
                 <p class="role">Commissioner on Police Practices</p>
                 <p class="detail">Reviewing complaints and contributing to independent oversight and policy discussions.</p>
               </div>
             </li>
+            <li class="reveal">
+              <svg class="timeline-flower" aria-hidden="true"><use href="#jasmine-bloom" /></svg>
+              <time datetime="2026-10">Oct–Dec 2026</time>
+              <div>
+                <h3>The Justice Workshop</h3>
+                <p class="role">Deputy Organizer</p>
+                <p class="detail">Organizing civic engagement events and voter outreach for California ballot measures and San Diego's Choice Voting campaign.</p>
+              </div>
+            </li>
           </ol>
+        </div>
+        <svg class="curve reveal" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 38c255 57 467 69 704 35 267-39 458-70 736-18v65H0Z" fill="#fcfcf8" />
+          <path d="M0 38c255 57 467 69 704 35 267-39 458-70 736-18" fill="none" stroke="#f2cf19" stroke-width="3" />
+          <path class="vine" d="M0 94C240 46 460 102 700 68c240-34 490 23 740-20" />
+          <use class="bloom" href="#jasmine-bloom" x="155" y="52" width="42" height="42" />
+          <use class="bloom" href="#jasmine-bloom" x="680" y="47" width="42" height="42" />
+          <use class="bloom" href="#jasmine-bloom" x="1180" y="28" width="42" height="42" />
+        </svg>
+      </section>
+
+      <section class="works" id="works" aria-labelledby="works-title">
+        <div class="wrap">
+          <div class="section-intro reveal">
+            <p class="section-label">Selected projects and writing</p>
+            <h2 id="works-title">Works</h2>
+            <p>Explore my code portfolio and selected research, writing, and class projects.</p>
+          </div>
+          <div class="works-grid">
+            <article class="work-card reveal">
+              <h3>GitHub Portfolio</h3>
+              <p>Code, data-analysis projects, policy tools, and machine-learning work.</p>
+              <a class="text-link" href="https://github.com/sudoYan" target="_blank" rel="noopener noreferrer">Browse my GitHub ↗</a>
+            </article>
+            <article class="work-card reveal">
+              <h3>The Dragon Needs Wings</h3>
+              <p>Non-fiction political philosophy on reimagining idealism and building evolving, decentralized approaches to policy. Published 2022.</p>
+            </article>
+            <article class="work-card reveal">
+              <h3>Technological Alignment as a Policy Tool in South Asia</h3>
+              <p>UC San Diego International Studies capstone on external influences on South Asian technology, trade, and regulation. 2026.</p>
+            </article>
+            <article class="work-card reveal">
+              <h3>Uncomfortable and Invisible: The Fight for Accessibility at UC San Diego</h3>
+              <p>Co-authored history of student organizing for disability justice and a disability resource center at UC San Diego. 2026.</p>
+            </article>
+            <article class="work-card reveal">
+              <h3>Comparative Evaluation of Supervised Learning Classifiers Across Three Binary Classification Tasks</h3>
+              <p>Evaluates Support Vector Classifier, K-Nearest Neighbors, Random Forest, and AdaBoost across accuracy, speed, complexity, and cross-validation stability. 2025.</p>
+            </article>
+            <article class="work-card reveal">
+              <h3>Seat Selection Strategies in Libraries</h3>
+              <p>Co-authored field study on how students choose library seating based on availability, timing, and nearby amenities. 2026.</p>
+            </article>
+          </div>
+          <p class="works-note reveal">Public download or publication links for the research and writing listed here are not currently available.</p>
         </div>
         <svg class="curve reveal" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 38c255 57 467 69 704 35 267-39 458-70 736-18v65H0Z" fill="#fcfcf8" />
