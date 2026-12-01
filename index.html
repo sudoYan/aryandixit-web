@@ -94,7 +94,7 @@
       .site-header {
         position: sticky;
         top: 0;
-        z-index: 2;
+        z-index: 10;
         background: var(--blue);
       }
 
@@ -1056,7 +1056,7 @@
       <section class="hero" id="top" aria-labelledby="intro-title">
         <div class="wrap hero-grid">
           <div>
-            <p class="eyebrow">San Diego · California</p>
+            <p class="eyebrow">San Diego</p>
             <h1 id="intro-title">I'm Aryan <span>Dixit.</span></h1>
             <p class="hero-copy">
               Student, Researcher, and Community Organizer. I think about structures of power and how to create more just and equitable systems.
@@ -1075,10 +1075,6 @@
               height="1500"
               fetchpriority="high"
             />
-            <figcaption>
-              Portrait from the
-              executive team page
-            </figcaption>
           </figure>
         </div>
         <svg class="curve reveal" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
@@ -1118,9 +1114,9 @@
           <path d="M0 25C230 86 415 105 660 78c250-28 457-77 780-29v71H0Z" fill="#fcfcf8" />
           <path d="M0 25C230 86 415 105 660 78c250-28 457-77 780-29" fill="none" stroke="#f2cf19" stroke-width="3" />
           <path class="vine" d="M0 94C240 46 460 102 700 68c240-34 490 23 740-20" />
-          <use class="bloom" href="#cosmos-bloom" x="155" y="87" width="42" height="42" />
-          <use class="bloom" href="#poppy-bloom" x="680" y="82" width="42" height="42" />
-          <use class="bloom" href="#daisy-bloom" x="1180" y="77" width="42" height="42" />
+          <use class="bloom" href="#cosmos-bloom" x="155" y="107" width="42" height="42" />
+          <use class="bloom" href="#poppy-bloom" x="680" y="102" width="42" height="42" />
+          <use class="bloom" href="#daisy-bloom" x="1180" y="97" width="42" height="42" />
         </svg>
       </section>
 
@@ -1187,30 +1183,90 @@
             <h2 id="experience-title">Experience</h2>
           </div>
 
-          <aside class="overlap-summary reveal" aria-labelledby="overlap-title">
-            <p class="section-label">Parallel tracks</p>
-            <h3 id="overlap-title">Some roles happened at the same time.</h3>
-            <div class="overlap-grid">
-              <div class="overlap-period">
-                <time datetime="2022-08">Aug–Nov 2022</time>
-                <p>Centre for Civil Society alongside RutuChakra India.</p>
-              </div>
-              <div class="overlap-period">
-                <time datetime="2024-11">Nov 2024–Jun 2026</time>
-                <p>UC San Diego studies, SCLU leadership, and AS UCSD Office of EDI.</p>
-              </div>
-              <div class="overlap-period">
-                <time datetime="2025-04">Apr–Sep 2025</time>
-                <p>Applied Economics (Apr–Jun), Witness (May–Aug), and PauseAI US (Jun–Sep).</p>
-              </div>
-              <div class="overlap-period">
-                <time datetime="2026-08">Aug–Dec 2026</time>
-                <p>Teamsters and the City Commission overlapped in August; The Justice Workshop followed from October.</p>
-              </div>
-            </div>
-          </aside>
+      
 
           <ol class="experience-list">
+            <li class="reveal">
+              <svg class="timeline-flower" aria-hidden="true"><use href="#poppy-bloom" /></svg>
+              <time datetime="2026-08">Aug 2026–Present</time>
+              <div>
+                <h3><a href="https://www.sandiego.gov">City of San Diego</a></h3>
+                <p class="role">Commissioner on Police Practices</p>
+                <p class="detail">Reviewing complaints and contributing to independent oversight and policy discussions.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <svg class="timeline-flower" aria-hidden="true"><use href="#tulip-bloom" /></svg>
+              <time datetime="2024-05">May 2024–Present</time>
+              <div>
+                <h3><a href="https://sclusd.org">Students' Civil Liberties Union</a></h3>
+                <p class="role">Executive Director &amp; Co-Founder</p>
+                <p class="detail">Co-founded and lead a youth advocacy organization. Organized students across six campuses on sanctuary protections, disability justice, and surveillance policy, including work to pass the CLEAR Ordinance and shut down San Diego's Flock ALPR contract.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <svg class="timeline-flower" aria-hidden="true"><use href="#sunflower-bloom" /></svg>
+              <time datetime="2023-07">Jul 2023–Jun 2027</time>
+              <div>
+                <h3><a href="https://ucsd.edu">University of California, San Diego</a></h3>
+                <p class="role">Undergraduate student</p>
+                <p class="detail">B.A. in International Studies–Economics, focused on East Asia, and B.S. in Cognitive Science, specializing in Neural Computation and Machine Learning. GPA: 3.94 (Honors).</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <svg class="timeline-flower" aria-hidden="true"><use href="#daisy-bloom" /></svg>
+              <time datetime="2026-10">Oct–Dec 2026</time>
+              <div>
+                <h3><a href="https://thejusticeworkshop.org">The Justice Workshop</a></h3>
+                <p class="role">Deputy Organizer</p>
+                <p class="detail">Organizing civic engagement events and voter outreach for California ballot measures and San Diego's Choice Voting campaign.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <svg class="timeline-flower" aria-hidden="true"><use href="#tulip-bloom" /></svg>
+              <time datetime="2026-06">Jun–Aug 2026</time>
+              <div>
+                <h3><a href="https://www.teamsters542.org">Teamsters Local 542</a></h3>
+                <p class="role">Labor Summer Fellow</p>
+                <p class="detail">Supported labor research, organizing campaigns, and collective bargaining work across San Diego and Imperial Counties.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <svg class="timeline-flower" aria-hidden="true"><use href="#poppy-bloom" /></svg>
+              <time datetime="2024-11">Nov 2024–Jun 2026</time>
+              <div>
+                <h3><a href="https://as.ucsd.edu/about/index.html">AS UCSD Office of Equity, Diversity and Inclusion</a></h3>
+                <p class="role">Associate Vice President &amp; Director of External Affairs</p>
+                <p class="detail">Managed more than $80,000 in community initiatives, helped establish UC San Diego's Disability Resource Hub, and coordinated external relations with student government and campus groups.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <svg class="timeline-flower" aria-hidden="true"><use href="#sunflower-bloom" /></svg>
+              <time datetime="2025-06">Jun–Sep 2025</time>
+              <div>
+                <h3><a href="https://pauseai.info">PauseAI US</a></h3>
+                <p class="role">Regional Coordinator, Bay Area</p>
+                <p class="detail">Researched communities and policy proposals, coordinated stakeholder events and presentations, and created campaign workflows.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <svg class="timeline-flower" aria-hidden="true"><use href="#cosmos-bloom" /></svg>
+              <time datetime="2025-05">May–Aug 2025</time>
+              <div>
+                <h3><a href="https://www.witnesstomassincarceration.org">Witness to Mass Incarceration New York</a></h3>
+                <p class="role">Community Engagement Intern</p>
+                <p class="detail">Supported community outreach and event planning with research and data tools for an organization focused on re-entry and prison-system reform.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <svg class="timeline-flower" aria-hidden="true"><use href="#daisy-bloom" /></svg>
+              <time datetime="2025-04">Apr–Jun 2025</time>
+              <div>
+                <h3><a href="https://economics.ucsd.edu">Applied Economics Research Laboratory, UC San Diego</a></h3>
+                <p class="role">Research Intern</p>
+                <p class="detail">Cleaned and analyzed demographic data for research on African social mobility, and developed tools to automate data collection and geolocation.</p>
+              </div>
+            </li>
             <li class="reveal">
               <svg class="timeline-flower" aria-hidden="true"><use href="#daisy-bloom" /></svg>
               <time datetime="2018-01">Jan 2018–May 2025</time>
@@ -1229,87 +1285,7 @@
                 <p class="detail">Compared innovation ecosystems at 18 universities using more than 75 indicators.</p>
               </div>
             </li>
-            <li class="reveal">
-              <svg class="timeline-flower" aria-hidden="true"><use href="#sunflower-bloom" /></svg>
-              <time datetime="2023-07">Jul 2023–Jun 2027</time>
-              <div>
-                <h3><a href="https://ucsd.edu">University of California, San Diego</a></h3>
-                <p class="role">Undergraduate student</p>
-                <p class="detail">B.A. in International Studies–Economics, focused on East Asia, and B.S. in Cognitive Science, specializing in Neural Computation and Machine Learning. GPA: 3.94 (Honors).</p>
-              </div>
-            </li>
-            <li class="reveal">
-              <svg class="timeline-flower" aria-hidden="true"><use href="#tulip-bloom" /></svg>
-              <time datetime="2024-05">May 2024–Present</time>
-              <div>
-                <h3><a href="https://sclusd.org">Students' Civil Liberties Union</a></h3>
-                <p class="role">Executive Director &amp; Co-Founder</p>
-                <p class="detail">Co-founded and lead a youth advocacy organization. Organized students across six campuses on sanctuary protections, disability justice, and surveillance policy, including work to pass the CLEAR Ordinance and shut down San Diego's Flock ALPR contract.</p>
-              </div>
-            </li>
-            <li class="reveal">
-              <svg class="timeline-flower" aria-hidden="true"><use href="#poppy-bloom" /></svg>
-              <time datetime="2024-11">Nov 2024–Jun 2026</time>
-              <div>
-                <h3><a href="https://as.ucsd.edu/about/index.html">AS UCSD Office of Equity, Diversity and Inclusion</a></h3>
-                <p class="role">Associate Vice President &amp; Director of External Affairs</p>
-                <p class="detail">Managed more than $80,000 in community initiatives, helped establish UC San Diego's Disability Resource Hub, and coordinated external relations with student government and campus groups.</p>
-              </div>
-            </li>
-            <li class="reveal">
-              <svg class="timeline-flower" aria-hidden="true"><use href="#daisy-bloom" /></svg>
-              <time datetime="2025-04">Apr–Jun 2025</time>
-              <div>
-                <h3><a href="https://economics.ucsd.edu">Applied Economics Research Laboratory, UC San Diego</a></h3>
-                <p class="role">Research Intern</p>
-                <p class="detail">Cleaned and analyzed demographic data for research on African social mobility, and developed tools to automate data collection and geolocation.</p>
-              </div>
-            </li>
-            <li class="reveal">
-              <svg class="timeline-flower" aria-hidden="true"><use href="#cosmos-bloom" /></svg>
-              <time datetime="2025-05">May–Aug 2025</time>
-              <div>
-                <h3><a href="https://www.witnesstomassincarceration.org">Witness to Mass Incarceration New York</a></h3>
-                <p class="role">Community Engagement Intern</p>
-                <p class="detail">Supported community outreach and event planning with research and data tools for an organization focused on re-entry and prison-system reform.</p>
-              </div>
-            </li>
-            <li class="reveal">
-              <svg class="timeline-flower" aria-hidden="true"><use href="#sunflower-bloom" /></svg>
-              <time datetime="2025-06">Jun–Sep 2025</time>
-              <div>
-                <h3><a href="https://pauseai.info">PauseAI US</a></h3>
-                <p class="role">Regional Coordinator, Bay Area</p>
-                <p class="detail">Researched communities and policy proposals, coordinated stakeholder events and presentations, and created campaign workflows.</p>
-              </div>
-            </li>
-            <li class="reveal">
-              <svg class="timeline-flower" aria-hidden="true"><use href="#tulip-bloom" /></svg>
-              <time datetime="2026-06">Jun–Aug 2026</time>
-              <div>
-                <h3><a href="https://www.teamsters542.org">Teamsters Local 542</a></h3>
-                <p class="role">Labor Summer Fellow</p>
-                <p class="detail">Supported labor research, organizing campaigns, and collective bargaining work across San Diego and Imperial Counties.</p>
-              </div>
-            </li>
-            <li class="reveal">
-              <svg class="timeline-flower" aria-hidden="true"><use href="#poppy-bloom" /></svg>
-              <time datetime="2026-08">Aug 2026–Present</time>
-              <div>
-                <h3><a href="https://www.sandiego.gov">City of San Diego</a></h3>
-                <p class="role">Commissioner on Police Practices</p>
-                <p class="detail">Reviewing complaints and contributing to independent oversight and policy discussions.</p>
-              </div>
-            </li>
-            <li class="reveal">
-              <svg class="timeline-flower" aria-hidden="true"><use href="#daisy-bloom" /></svg>
-              <time datetime="2026-10">Oct–Dec 2026</time>
-              <div>
-                <h3><a href="https://thejusticeworkshop.org">The Justice Workshop</a></h3>
-                <p class="role">Deputy Organizer</p>
-                <p class="detail">Organizing civic engagement events and voter outreach for California ballot measures and San Diego's Choice Voting campaign.</p>
-              </div>
-            </li>
+            
           </ol>
         </div>
         <svg class="curve reveal" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
@@ -1338,10 +1314,13 @@
             <article class="work-card reveal">
               <h3>The Dragon Needs Wings</h3>
               <p>Non-fiction political philosophy on reimagining idealism and building evolving, decentralized approaches to policy. Published 2022.</p>
+              <a class="text-link" href="https://www.google.com/books/edition/The_Dragon_Needs_Wings/Ftx-zwEACAAJ" target="_blank" rel="noopener noreferrer">Read on Google Books ↗</a>
             </article>
             <article class="work-card reveal">
               <h3>Technological Alignment as a Policy Tool in South Asia</h3>
               <p>UC San Diego International Studies capstone on external influences on South Asian technology, trade, and regulation. 2026.</p>
+              <a class="text-link" href="res/Technology_ResearchPaper_2026.pdf" target="_blank" rel="noopener noreferrer" download>Read Now ↗</a>
+            
             </article>
             <article class="work-card reveal">
               <h3>Uncomfortable and Invisible: The Fight for Accessibility at UC San Diego</h3>
