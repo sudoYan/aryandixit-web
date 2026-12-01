@@ -21,6 +21,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet" />
+    <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet" />
+    <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
     <style>
       :root {
         color-scheme: light;
@@ -733,25 +735,34 @@
 
       .contact-grid {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: end;
-        gap: 40px;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: center;
+        gap: 24px;
+        text-align: center;
       }
 
       .contact h2 {
         margin-bottom: 16px;
+        margin-inline: auto;
       }
 
       .contact p:last-child {
         max-width: 620px;
         margin-bottom: 0;
+        margin-inline: auto;
         color: var(--muted);
       }
 
       .contact-links {
         display: flex;
         flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
         gap: 12px;
+      }
+
+      iframe[src^="https://calendar.google.com/calendar/appointments/schedules/"] {
+        background-color: #fff !important;
       }
 
       .site-footer {
@@ -1192,7 +1203,7 @@
               <div>
                 <h3><a href="https://www.sandiego.gov">City of San Diego</a></h3>
                 <p class="role">Commissioner on Police Practices</p>
-                <p class="detail">Reviewing complaints and contributing to independent oversight and policy discussions.</p>
+                <p class="detail">Reviewing complaints from San Diegans against police misconduct and discussing policy reforms for better policing practices.</p>
               </div>
             </li>
             <li class="reveal">
@@ -1201,7 +1212,7 @@
               <div>
                 <h3><a href="https://sclusd.org">Students' Civil Liberties Union</a></h3>
                 <p class="role">Executive Director &amp; Co-Founder</p>
-                <p class="detail">Co-founded and lead a youth advocacy organization. Organized students across six campuses on sanctuary protections, disability justice, and surveillance policy, including work to pass the CLEAR Ordinance and shut down San Diego's Flock ALPR contract.</p>
+                <p class="detail">Co-founded and lead San Diego's largest youth organizing network. Pushing for youth empowerment and democratic renewal through sanctuary spaces, anti-surveillance organizing, disability justice and free speech initiatives.</p>
               </div>
             </li>
             <li class="reveal">
@@ -1228,7 +1239,7 @@
               <div>
                 <h3><a href="https://www.teamsters542.org">Teamsters Local 542</a></h3>
                 <p class="role">Labor Summer Fellow</p>
-                <p class="detail">Supported labor research, organizing campaigns, and collective bargaining work across San Diego and Imperial Counties.</p>
+                <p class="detail">Supported labor research, unionization campaigns, and collective bargaining work across San Diego and Imperial Counties in a multitude of industries: healthcare, transportation, and waste management.</p>
               </div>
             </li>
             <li class="reveal">
@@ -1237,7 +1248,7 @@
               <div>
                 <h3><a href="https://as.ucsd.edu/about/index.html">AS UCSD Office of Equity, Diversity and Inclusion</a></h3>
                 <p class="role">Associate Vice President &amp; Director of External Affairs</p>
-                <p class="detail">Managed more than $80,000 in community initiatives, helped establish UC San Diego's Disability Resource Hub, and coordinated external relations with student government and campus groups.</p>
+                <p class="detail">Managed more than $80,000 in community initiatives, helped establish UC San Diego's Disability Resource Hub, and coordinated UCSD's Organizing-for-Change Initiative.</p>
               </div>
             </li>
             <li class="reveal">
@@ -1246,7 +1257,7 @@
               <div>
                 <h3><a href="https://pauseai.info">PauseAI US</a></h3>
                 <p class="role">Regional Coordinator, Bay Area</p>
-                <p class="detail">Researched communities and policy proposals, coordinated stakeholder events and presentations, and created campaign workflows.</p>
+                <p class="detail">Researched Bay Area community organizations and policy proposals, hosted events and presentations for policymakers and allies, and created campaign workflows to support PauseAI's expansion into the US.</p>
               </div>
             </li>
             <li class="reveal">
@@ -1255,7 +1266,7 @@
               <div>
                 <h3><a href="https://www.witnesstomassincarceration.org">Witness to Mass Incarceration New York</a></h3>
                 <p class="role">Community Engagement Intern</p>
-                <p class="detail">Supported community outreach and event planning with research and data tools for an organization focused on re-entry and prison-system reform.</p>
+                <p class="detail">Supported New York community outreach and event planning with local political research and programming database tools for this organization focused on re-entry and prison-system reform.</p>
               </div>
             </li>
             <li class="reveal">
@@ -1264,7 +1275,7 @@
               <div>
                 <h3><a href="https://economics.ucsd.edu">Applied Economics Research Laboratory, UC San Diego</a></h3>
                 <p class="role">Research Intern</p>
-                <p class="detail">Cleaned and analyzed demographic data for research on African social mobility, and developed tools to automate data collection and geolocation.</p>
+                <p class="detail">Cleaned and analyzed demographic data for research on African intergenerational mobility, and developed Python tools to automate data collection and geolocation.</p>
               </div>
             </li>
             <li class="reveal">
@@ -1273,7 +1284,7 @@
               <div>
                 <h3><a href="https://www.rutuchakra.com">RutuChakra India</a></h3>
                 <p class="role">Director of Finance</p>
-                <p class="detail">Helped manage finances and fundraising as the menstrual-equity nonprofit grew to more than 20 chapters.</p>
+                <p class="detail">As a founding member, helped establish RutuChakra as a grassroots high school movement across 20 cities pushing for menstrual equity and reproductive justice. Coordinated fundraising and financial planning for the organization's expansion.</p>
               </div>
             </li>
             <li class="reveal">
@@ -1282,7 +1293,7 @@
               <div>
                 <h3><a href="https://ccs.in">Centre for Civil Society</a></h3>
                 <p class="role">Research Intern, Science and Technology Vertical</p>
-                <p class="detail">Compared innovation ecosystems at 18 universities using more than 75 indicators.</p>
+                <p class="detail">Drafted research papers on innovation ecosystems at 18 universities using more than 75 indicators using Python and SQL.</p>
               </div>
             </li>
             
@@ -1325,17 +1336,19 @@
             <article class="work-card reveal">
               <h3>Uncomfortable and Invisible: The Fight for Accessibility at UC San Diego</h3>
               <p>Co-authored history of student organizing for disability justice and a disability resource center at UC San Diego. 2026.</p>
+              <a class="text-link" href="res/Accessibility_Ethnography.pdf" target="_blank" rel="noopener noreferrer" download>Read Now ↗</a>
             </article>
             <article class="work-card reveal">
               <h3>Comparative Evaluation of Supervised Learning Classifiers Across Three Binary Classification Tasks</h3>
               <p>Evaluates Support Vector Classifier, K-Nearest Neighbors, Random Forest, and AdaBoost across accuracy, speed, complexity, and cross-validation stability. 2025.</p>
+              <a class="text-link" href="res/SL_Comparison_Paper.pdf" target="_blank" rel="noopener noreferrer" download>Read Now ↗</a> 
             </article>
             <article class="work-card reveal">
               <h3>Seat Selection Strategies in Libraries</h3>
               <p>Co-authored field study on how students choose library seating based on availability, timing, and nearby amenities. 2026.</p>
+              <a class="text-link" href="res/Seat_Selection_Paper.pdf" target="_blank" rel="noopener noreferrer" download>Read Now ↗</a>
             </article>
           </div>
-          <p class="works-note reveal">Public download or publication links for the research and writing listed here are not currently available.</p>
         </div>
         <svg class="curve reveal" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 38c255 57 467 69 704 35 267-39 458-70 736-18v65H0Z" fill="#fcfcf8" />
@@ -1351,9 +1364,9 @@
         <div class="wrap">
           <div class="section-intro reveal">
             <p class="section-label">What I bring</p>
-            <h2 id="skills-title">A mix of people, policy, and data.</h2>
+            <h2 id="skills-title">People Power, Policy, and Programming.</h2>
             <p>
-              I like translating between disciplines—using research to clarify a
+              I like interdisciplinary work that uses research to clarify a
               problem, then working with people to move a solution forward.
             </p>
           </div>
@@ -1389,17 +1402,29 @@
       <section class="contact" id="contact" aria-labelledby="contact-title">
         <div class="wrap contact-grid reveal">
           <div>
-            <p class="section-label">Make a connection</p>
-            <h2 id="contact-title">Have a good problem to work on?</h2>
+            <p class="section-label">Talk to Me</p>
+            <h2 id="contact-title">Want to Collaborate?</h2>
             <p>
               I'm open to thoughtful conversations about research, public service,
-              civic technology, and organizing. For SCLU or community inquiries, email
-              the organization directly.
+              civic technology, and organizing: and I'm open to collaboration. 
+              For SCLU or community inquiries, email the organization directly.
             </p>
           </div>
           <div class="contact-links">
-            <a class="button" href="mailto:sclu.sd@proton.me?subject=Opportunity%20or%20collaboration">Email SCLU</a>
-            <a class="text-link" href="https://github.com/sudoYan" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
+            <a class="button" href="mailto:emailaryan05@gmail.com">Email me</a>
+            <script>
+              (function () {
+                var target = document.currentScript;
+                window.addEventListener("load", function () {
+                  calendar.schedulingButton.load({
+                    url: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2XcOXtlQYCunCFILXyhsUDOdSJiNE961B3RqCftNvGqRMQ1ojHJ4eXzmSF2ob-KK7E5Hl5b9qE",
+                    color: "#1c3440",
+                    label: "Schedule a meeting",
+                    target: target,
+                  });
+                });
+              })();
+            </script>
           </div>
         </div>
         <svg class="curve reveal" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
@@ -1418,16 +1443,11 @@
         <div class="footer-row">
           <p class="footer-name">Aryan Dixit</p>
           <div class="footer-links">
-            <a href="https://github.com/sudoYan" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="mailto:emailaryan05@gmail.com">Email me</a>
             <a href="https://sclusd.org" target="_blank" rel="noopener noreferrer">SCLU ↗</a>
             <a href="#top">Back to top ↑</a>
           </div>
         </div>
-        <p class="credit">
-          Design approach adapted from
-          <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener noreferrer">unslop</a>
-          by Damir Sokolovsky, CC BY 4.0
-        </p>
       </div>
     </footer>
     <script>
